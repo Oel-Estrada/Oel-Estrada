@@ -56,6 +56,12 @@ The only CV that exists is in Spanish, so for now `/en/` and `/ru/` offer it
 with the "Available in Spanish only" note. When there's an English version,
 it becomes the fallback, as the brief planned.
 
+The current `public/cv.pdf` (read 2026-12-06) can't ship as it is: it says
+"Frontend Engineer" and "más de 6 años", keeps every discarded figure
+(50 %, 15+ apps, 40 %, 30 %), lists the FaucetScript, and gives CUJAE an
+end date with no note that the degree wasn't finished. Phase 4 builds a new
+Spanish CV from this document, and the site links to that one.
+
 **Meta (home)**
 
 - Title: `Oel Estrada · Frontend Tech Lead & Full-Stack Engineer`
@@ -106,8 +112,8 @@ computed at build time from that date, so the number never goes stale.
 
 Naming Lexawise's niche ("real-estate exam prep") approved by the owner on
 2026-12-06.
-`[PREGUNTA]` Education wording drafted from the owner's explanation
-(2026-12-06; dates from LinkedIn), pending the owner's yes. The degree
+Education wording drafted from the owner's explanation (2026-12-06; dates
+from LinkedIn, whose entry now says the same). The degree
 was not completed, so the site never says "degree" or "bachelor's". The
 old README's "Bachelor's Degree in Computer Engineering" is wrong and goes
 away with it.
