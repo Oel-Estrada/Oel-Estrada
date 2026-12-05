@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab C · LexaTech adaptation · Oel Estrada</title>
+<title>Lab C · Dark outline · Oel Estrada</title>
 <meta name="robots" content="noindex">
 <!-- Lab mockup only: fonts come from Google Fonts here; production self-hosts subsets (latin, latin-ext, cyrillic). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,11 +28,12 @@ body { margin: 0; background: var(--ground); color: var(--text); font: 400 1.062
 ::selection { background: var(--lilac); color: var(--lilac-ink); }
 a { color: var(--lilac); text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 2px; }
-.wrap { padding: 0 var(--pad); max-width: 1920px; margin: 0 auto; }
+.wrap { padding-inline: var(--pad); max-width: 1920px; margin: 0 auto; }
 
 /* Nav: same layout as the reference, without the pill */
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; padding-bottom: 28px; }
 .brand { font-family: var(--display); font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+.brand span { display: block; font-family: var(--body); font-weight: 400; font-size: 0.8125rem; color: var(--muted); letter-spacing: 0; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px 32px; flex-wrap: wrap; }
 .nav a { color: var(--text); text-decoration: none; font-size: 0.9375rem; }
 .nav a:hover { color: var(--lilac); }
@@ -114,7 +115,7 @@ footer { margin-top: clamp(80px, 9vw, 140px); border-top: 1px solid var(--stroke
 </head>
 <body>
 <header class="wrap nav">
-  <a class="brand" href="#">Oel Estrada</a>
+  <a class="brand" href="#">Oel Estrada Campos<span>Tech Lead, Frontend Engineering at Lexawise</span></a>
   <nav aria-label="Main"><ul>
     <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Case studies</a></li><li><a href="#stack">Stack</a></li><li><a class="contact" href="#contact">Contact</a></li>
   </ul></nav>
@@ -123,7 +124,6 @@ footer { margin-top: clamp(80px, 9vw, 140px); border-top: 1px solid var(--stroke
 
 <main>
   <div class="wrap hero">
-    <p class="who">Oel Estrada Campos, Tech Lead, Frontend Engineering at Lexawise</p>
     <h1>Frontend tech lead. Full-stack by design.</h1>
     <p class="lead">I lead the frontend team at Lexawise, where I set the architecture for our next product and took a failing site to passing Core Web Vitals. Now I'm adding the backend: Java and Spring Boot, starting with this site's API.</p>
     <ul class="facts">
