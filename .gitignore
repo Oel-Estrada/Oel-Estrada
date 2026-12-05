@@ -23,7 +23,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.react-router/
+
+# Astro generated types
+.astro/
 
 # Environment (copy .env.example to .env)
 .env

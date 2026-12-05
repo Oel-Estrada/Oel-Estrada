@@ -1,118 +1,76 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code (claude.ai/code) in this repository.
 
-## Project Overview
+## Project
 
-Personal portfolio website for Oel Estrada Campos (Frontend Engineer). The site is in **active development** — in production (`VITE_APP_ENV=prod`) only a `ComingSoonPage` is shown; the full portfolio app renders only in dev mode.
+Personal portfolio of Oel Estrada Campos, rebuilt from scratch on the
+`v3-rebuild` branch. The repo is **public and read by recruiters**: commit
+messages, docs and code are part of the portfolio.
 
-**Stack:** React 19, TypeScript 5.9, Vite 7, TailwindCSS v4, React Router v7, i18next, shadcn/ui (New York style), Motion (Framer Motion v12), next-themes.
+- `PRODUCT.md`: product truth (audience, positioning, banned copy, evidence).
+- `docs/content.md`: the approved English reference copy and every content
+  decision. Never invent facts, figures or projects; ask the owner.
+- `docs/projects-backlog.md`: planned personal projects.
+- `docs/lab/a.html`: the approved visual direction (engineering notebook).
 
-**Package manager:** pnpm (required — do not use npm or yarn).
+**Never merge `v3-rebuild` into `main` or `release/deploy`.** One of them
+auto-deploys the old React site to Timeweb; the hosting has to be
+reconfigured for Astro first (phase 6).
 
----
+## Layout
+
+pnpm workspace (pnpm only, never npm or yarn).
+
+- `apps/web`: Astro 7, static output, strict TypeScript. React islands only
+  where something is interactive (none yet).
+- `apps/api`: Spring Boot 3.5 / Java 17 contact API (phase 5, not started).
+- `scripts/i18n`: key checking and syncing for the locale files.
 
 ## Commands
 
 ```bash
-pnpm dev          # Start dev server (Vite)
-pnpm build        # Type-check + Vite build
-pnpm preview      # Preview production build
-pnpm lint         # ESLint on src/
-pnpm lint:fix     # ESLint with auto-fix
-pnpm format       # Prettier on src/**/*.{ts,tsx,css,md}
-pnpm format:all   # Prettier on all tracked file types
-
-# i18n tooling
-pnpm i18n:check   # Find missing/extra keys across locales
-pnpm i18n:sort    # Alphabetically sort all locale JSON files
-pnpm i18n:sync    # Interactive sync of missing keys from reference locale
-pnpm i18n:extract # Interactive extract of selected keys to a new file
+pnpm dev            # Astro dev server
+pnpm build          # astro check + astro build (apps/web/dist)
+pnpm lint           # ESLint (flat config, Astro + TypeScript)
+pnpm format         # Prettier
+pnpm i18n:check     # missing or extra keys across locales
+pnpm i18n:sort      # sort locale files
+pnpm i18n:sync      # interactive sync from the reference language
 ```
 
-No test runner is configured yet.
+## i18n
 
----
+- Routes are always prefixed: `/en/`, `/es/`, `/ru/`. English is the default
+  and the reference language. `src/pages/index.astro` sends the bare domain
+  to the browser's language.
+- Languages are defined once in `apps/web/src/i18n/shared.ts`.
+- Strings live in `apps/web/src/i18n/locales/{lang}/{namespace}.json`; read
+  them with `useTranslations(lang, namespace)` from `@/i18n/t.ts`.
+  Interpolation is `{name}`; plurals are objects keyed by CLDR category
+  (`one`, `few`, `many`, `other`) and take `count`.
+- Build links with `getRelativeLocaleUrl` / `getAbsoluteLocaleUrl` from
+  `astro:i18n`, never by hand.
+- `404.astro` is a single page for every language; it switches language on
+  the client from the missing address's prefix.
 
-## Architecture
+## Design
 
-### Environment Control
+- Tokens: `apps/web/src/styles/tokens.css` (light and dark). Fonts:
+  Literata and Martian Mono, self-hosted through the Astro fonts API with
+  latin, latin-ext and cyrillic subsets (`astro.config.mjs`).
+- Martian Mono is only for the pad's printed voice: title block, navigation,
+  buttons, margin notes, labels and numbers. Body and headings are Literata.
+- The direction contract lives in
+  `.impeccable/surfaces/apps-web-src-pages-lang-index-astro.md` (local,
+  not committed). Never copy it into source or rendered output.
+- Contact data lives only in `apps/web/src/lib/site.ts`.
 
-`VITE_APP_ENV` (set in `.env`) drives two distinct app modes:
+## Conventions
 
-| Value | Behavior |
-|-------|----------|
-| `dev` | Full portfolio rendered: `MainLayout` + all pages |
-| `prod` | Only `ComingSoonPage` shown; development routes excluded |
-
-The `ENVIRONMENTS` object in `src/env.ts` exposes `.isDev` / `.isProd` booleans consumed throughout routing and layout.
-
-### URL-Based Internationalization
-
-All routes are prefixed with `/:lang` (e.g., `/es/`, `/en/projects`). Supported languages are `es`, `en`, `ru` — defined once in `src/i18n/shared.ts`. The `LangLayout` route validates the `lang` param and calls `i18n.changeLanguage()` on every route change; invalid langs redirect to `DEFAULT_LANGUAGE` (`es`).
-
-Translations are loaded at runtime via HTTP backend from `public/locales/{lang}/{namespace}.json`. Current namespaces: `common`, `home`, `comingSoon`, `notFound`.
-
-### Routing Wrappers — Critical Pattern
-
-**Never use React Router primitives directly inside app code.** Always import from `@/routes`:
-
-```ts
-import { Link, NavLink, Navigate, useNavigation, useLocalizedPath } from '@/routes';
-```
-
-These wrappers (`src/routes/Link.tsx`, `NavLink.tsx`, `Navigate.tsx`, `hooks/useNavigation.tsx`) auto-prepend `/:lang` to every path via `useLocalizedPath`. External URLs (`http://`, `mailto:`, `tel:`) are passed through unchanged.
-
-### Route Gating with `isDevelopment`
-
-Routes in `src/routes/routes.tsx` can be tagged `isDevelopment: true`. The `filterRoutes` function strips them from the tree in production. New pages/sections should start as `isDevelopment: true` until ready for public release.
-
-### Layout
-
-```
-ThemeProvider (next-themes)
-  └─ BrowserRouter
-       └─ AppRoutes (useRoutes)
-            └─ LangLayout (/:lang — validates lang, syncs i18n)
-                 └─ MainLayout (dev only — Navbar, AppSidebar, Footer, ThemeSwitcher)
-                      └─ <Page />
-```
-
-In production the `MainLayout` is replaced by `Outlet` directly, rendering only `ComingSoonPage`.
-
-### Pages Structure
-
-Each page lives in `src/pages/<PageName>/` with its own:
-- `<PageName>Page.tsx` — top-level page component
-- `components/` — page-specific components (not shared)
-- `constants/` — data, motion variants, and other page-scoped constants
-
-Shared layout components (`Navbar`, `Footer`, `AppSidebar`, `ThemeSwitcher`, `Logo`) live in `src/components/`.
-
-### UI Components
-
-`src/components/ui/` contains shadcn/ui primitives (configured via `components.json`). Add new ones with the shadcn CLI. Do not manually edit shadcn primitives; customize via Tailwind CSS variables or wrapper components.
-
-The design token system lives in `src/styles/App.css` using Tailwind v4 `@theme` — all color, typography, and radius tokens are CSS variables mapped there.
-
----
-
-## Code Conventions
-
-- **Imports:** always sorted by `simple-import-sort` (enforced by ESLint as error). Order: externals → internal `@/` aliases. `.ts`/`.tsx` extensions must be explicit in import paths.
-- **Type imports:** use `import type { ... }` for type-only imports (`@typescript-eslint/consistent-type-imports` is enforced).
-- **Unused vars:** prefix with `_` to suppress (`_param`).
-- **JSX strings:** use plain strings, not `{'string'}` wrappers.
-- **Pre-commit:** Husky runs `lint-staged` — Prettier + ESLint auto-fix on every commit.
-- **Formatting:** 4-space indent, single quotes, semicolons, trailing commas, 80-char print width (`.prettierrc`).
-- **Contact data:** All contact info is centralized in `src/lib/constants.ts` (`contactInfo` instance of `ContactInfo`). Use its computed getters (`contactInfo.whatsapp`, `contactInfo.telegram`, etc.) rather than constructing URLs manually.
-
----
-
-## SOLID Principles Applied
-
-- **Single Responsibility:** Pages own their components and constants in co-located subdirectories. Routing wrappers handle only localization; layout handles only structure.
-- **Open/Closed:** Adding a new page means appending to `routesConfig` and placing files under `src/pages/` — no modification of existing routing logic required.
-- **Liskov Substitution:** `AppLinkProps`, `AppNavLinkProps`, and `AppNavigate` extend their React Router counterparts, so wrappers are drop-in replacements.
-- **Interface Segregation:** Navigation types (`NavbarLink`) are defined with only what each consumer needs; `ContactInfo` exposes computed getters only for the protocols actually used.
-- **Dependency Inversion:** Components depend on the `@/routes` abstraction layer, not on React Router directly. i18n is consumed via `useTranslation` hook, not accessed globally.
+- Imports sorted by `simple-import-sort`; `import type` for types; explicit
+  `.ts` extensions in imports.
+- 4-space indent, single quotes, semicolons, trailing commas, 80 columns.
+- Husky runs lint-staged (Prettier + ESLint) on commit.
+- Small conventional commits that explain why.
+- Never commit anything under `.claude/` or `.impeccable/`.
