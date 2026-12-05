@@ -32,3 +32,6 @@ dist-ssr
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Lab screenshots (regenerated with impeccable shot)
+docs/lab/shots/

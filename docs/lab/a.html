@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab A · Engineering notebook · Oel Estrada</title>
+<meta name="robots" content="noindex">
+<!-- Lab mockup only: fonts come from Google Fonts here; production self-hosts subsets (latin, latin-ext, cyrillic). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,800;1,7..72,400&family=Martian+Mono:wdth,wght@87.5,400;87.5,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #edf1e8;
+  --grid-minor: #d9e3d4;
+  --grid-major: #c3d3bd;
+  --ink: #1d2622;
+  --ink-soft: #4a5751;
+  --pen: #2236b8;
+  --pen-wash: #2236b81a;
+  --cell: 20px;
+  --serif: "Literata", Georgia, serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --margin: 168px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--serif);
+  font-optical-sizing: auto;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: calc(var(--cell) * 5) calc(var(--cell) * 5), calc(var(--cell) * 5) calc(var(--cell) * 5), var(--cell) var(--cell), var(--cell) var(--cell);
+  background-position: -1px -1px;
+}
+::selection { background: var(--pen); color: var(--paper); }
+a { color: var(--pen); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+
+.sheet {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: calc(var(--cell) * 2) calc(var(--cell) * 2) calc(var(--cell) * 6);
+  position: relative;
+}
+/* the margin rule of the pad */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--cell) * 2 + var(--margin) - 12px);
+  border-left: 1px solid var(--pen);
+  opacity: 0.55;
+}
+
+/* Title block, as printed on an engineering computation pad */
+.titleblock {
+  display: grid;
+  grid-template-columns: var(--margin) 1fr 1fr 1fr auto;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.titleblock > div { padding: 8px 12px; border-left: 1px solid var(--ink); }
+.titleblock > div:first-child { border-left: 0; }
+.titleblock .k { display: block; color: var(--ink-soft); font-size: 0.6875rem; }
+.titleblock .v { display: block; font-weight: 600; }
+.titleblock nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
+.titleblock nav a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
+
+.mainnav {
+  margin: calc(var(--cell) * 1) 0 0 var(--margin);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+.mainnav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.mainnav a { color: var(--ink); text-decoration: none; }
+.mainnav a:hover { color: var(--pen); text-decoration: underline; }
+
+.row {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr);
+  column-gap: 0;
+}
+.marg {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--pen);
+  padding-right: 28px;
+  padding-top: 0.35em;
+}
+.marg b { font-weight: 600; display: block; color: var(--ink); }
+
+.hero { margin-top: calc(var(--cell) * 4); }
+.hero h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.75rem, 6.6vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.hero .lead {
+  margin: calc(var(--cell) * 1.5) 0 0;
+  font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
+  line-height: 1.55;
+  max-width: 54ch;
+}
+.facts {
+  margin: calc(var(--cell) * 2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  max-width: 820px;
+}
+.facts li { padding: 10px 14px 12px 0; font-size: 0.9375rem; line-height: 1.4; }
+.facts li + li { padding-left: 14px; border-left: 1px solid var(--ink); }
+.facts .n { display: block; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); margin-bottom: 2px; }
+.actions { margin-top: calc(var(--cell) * 2); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.btn {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-block;
+  padding: 11px 18px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.btn:hover { background: var(--pen); border-color: var(--pen); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.btn small { font-weight: 400; opacity: 0.8; }
+
+section { margin-top: calc(var(--cell) * 7); }
+.sec-h { display: contents; }
+.sec-no { font-family: var(--mono); font-size: 0.875rem; color: var(--pen); padding-top: 0.6em; }
+h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+h3 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.prose { max-width: 66ch; }
+.prose p { margin: 0 0 12px; }
+
+/* Case study */
+.case-intro { margin-top: calc(var(--cell) * 1); max-width: 62ch; color: var(--ink-soft); }
+.figure {
+  margin: calc(var(--cell) * 2) 0 0;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  padding: 16px 18px 12px;
+}
+.figure svg { display: block; width: 100%; height: auto; }
+.figure .fig-narrow { display: none; max-width: 360px; }
+.figure figcaption { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); margin-top: 8px; }
+.steps { margin-top: calc(var(--cell) * 2); }
+.step { padding: calc(var(--cell) * 1) 0; border-top: 1px dashed var(--grid-major); }
+.step:first-child { border-top: 0; }
+.metrics {
+  margin: 12px 0 0;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+}
+.metrics th, .metrics td { border: 1px solid var(--ink); padding: 6px 12px; text-align: right; }
+.metrics td { white-space: nowrap; }
+.metrics th:first-child, .metrics td:first-child { text-align: left; }
+.metrics thead th { font-weight: 600; }
+.metrics td.after { color: var(--pen); font-weight: 600; }
+
+/* Experience log */
+.log { margin: calc(var(--cell) * 2) 0 0; padding: 0; list-style: none; }
+.log li { display: grid; grid-template-columns: var(--margin) minmax(0, 1fr); padding: 14px 0; border-top: 1px solid var(--ink); }
+.log li:last-child { border-bottom: 1px solid var(--ink); }
+.log time { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); padding-top: 0.3em; padding-right: 28px; font-variant-numeric: tabular-nums; }
+.log .role { font-weight: 600; }
+.log .org { color: var(--ink-soft); }
+.log p { margin: 4px 0 0; max-width: 64ch; }
+
+footer { margin-top: calc(var(--cell) * 6); font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  :root { --margin: 0px; --cell: 16px; }
+  body { font-size: 1rem; }
+  .sheet { padding: 16px 16px 64px; }
+  .sheet::before { display: none; }
+  .titleblock { grid-template-columns: 1fr 1fr; }
+  .titleblock > div { border-left: 0; border-top: 1px solid var(--ink); }
+  .titleblock > div:nth-child(-n+2) { border-top: 0; }
+  .titleblock > div:nth-child(even) { border-left: 1px solid var(--ink); }
+  .titleblock .lang { grid-column: 1 / -1; border-left: 0 !important; }
+  .mainnav { margin-left: 0; }
+  .row, .log li { grid-template-columns: minmax(0, 1fr); }
+  .marg { padding: 0 0 6px; }
+  .marg b { display: inline; margin-right: 8px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--ink); }
+  .log time { padding: 0 0 2px; }
+  .figure { padding: 12px; }
+  .figure svg:not(.fig-narrow) { display: none; }
+  .figure .fig-narrow { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draw path.ink, .draw line.ink { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s cubic-bezier(.16,1,.3,1) .2s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="titleblock">
+      <div><span class="k">Name</span><span class="v">Oel Estrada Campos</span></div>
+      <div><span class="k">Role</span><span class="v">Tech Lead, Frontend Engineering, Lexawise</span></div>
+      <div><span class="k">Location</span><span class="v">Kaluga, Russia (Калуга), remote</span></div>
+      <div><span class="k">Sheet</span><span class="v">1 of 4</span></div>
+      <div class="lang"><span class="k">Language</span>
+        <nav aria-label="Language"><ul><li><a href="#" aria-current="page" lang="en">English</a></li><li><a href="#" lang="es">Español</a></li><li><a href="#" lang="ru">Русский</a></li></ul></nav>
+      </div>
+    </div>
+    <nav class="mainnav" aria-label="Main"><ul>
+      <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Case studies</a></li><li><a href="#stack">Stack</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <div class="row hero">
+      <div class="marg" aria-hidden="true"><b>§0</b>2026-12-06</div>
+      <div>
+        <h1>Frontend tech lead. Full-stack by design.</h1>
+        <p class="lead">I lead the frontend team at Lexawise, where I set the architecture for our next product and took a failing site to passing Core Web Vitals. Now I'm adding the backend: Java and Spring Boot, starting with this site's API.</p>
+        <ul class="facts">
+          <li><span class="n">since</span>2019, building for the web</li>
+          <li><span class="n">since May 2026</span>Leading frontend at Lexa Education Group</li>
+          <li><span class="n">UTC+3</span>Kaluga, Russia, remote for US teams</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="#work">Read the case studies</a>
+          <a class="btn ghost" href="#">Download CV <small>(PDF, Spanish)</small></a>
+        </div>
+      </div>
+    </div>
+
+    <section id="work" aria-labelledby="case-h">
+      <div class="row">
+        <div class="sec-no">§1 Case study</div>
+        <div>
+          <h2 id="case-h">Core Web Vitals: from 30/100 to passing field data</h2>
+          <p class="case-intro">Lexawise, 2026. The home page of an e-learning platform, measured on mobile.</p>
+
+          <figure class="figure draw">
+            <svg viewBox="0 0 760 300" role="img" aria-labelledby="fig1-t fig1-d">
+              <title id="fig1-t">Request path before the fix</title>
+              <desc id="fig1-d">A mobile browser requests the page from the edge. The edge never caches the HTML, so every request goes to the origin and time to first byte reaches 12 seconds. The page then loads 57 modulepreload tags and third-party scripts that block the main thread for 1,750 milliseconds.</desc>
+              <g fill="none" stroke="#1d2622" stroke-width="1.5" font-family="Martian Mono, monospace" font-size="12">
+                <rect class="ink" x="20" y="60" width="150" height="70" />
+                <rect class="ink" x="300" y="60" width="160" height="70" />
+                <rect class="ink" x="590" y="60" width="150" height="70" />
+                <path class="ink" d="M170 95 H296" />
+                <path class="ink" d="M460 82 H586" stroke-dasharray="6 5" />
+                <path class="ink" d="M586 108 H460" />
+                <path d="M290 91 l8 4 -8 4" />
+                <path d="M578 78 l8 4 -8 4" />
+                <path d="M468 104 l-8 4 8 4" />
+                <rect class="ink" x="20" y="190" width="440" height="88" />
+              </g>
+              <g font-family="Literata, serif" font-size="15" fill="#1d2622">
+                <text x="34" y="92">Mobile browser</text>
+                <text x="34" y="113" font-size="12" font-family="Martian Mono, monospace" fill="#4a5751">CrUX p75</text>
+                <text x="314" y="92">Edge</text>
+                <text x="314" y="113" font-size="12" font-family="Martian Mono, monospace" fill="#4a5751">HTML not cached</text>
+                <text x="604" y="92">Origin</text>
+                <text x="604" y="113" font-size="12" font-family="Martian Mono, monospace" fill="#4a5751">renders each time</text>
+                <text x="34" y="220">What the page shipped</text>
+              </g>
+              <g font-family="Martian Mono, monospace" font-size="12" fill="#1d2622">
+                <text x="34" y="244">57 × &lt;link rel="modulepreload"&gt;</text>
+                <text x="34" y="264">third-party scripts on the main thread</text>
+              </g>
+              <g font-family="Martian Mono, monospace" font-size="12" fill="#2236b8">
+                <text x="466" y="46">miss, every request</text>
+                <text x="300" y="160">TTFB up to 12 s</text>
+                <path d="M380 146 v-14" stroke="#2236b8" stroke-width="1.2" fill="none" />
+                <text x="490" y="236">TBT 1,750 ms</text>
+                <path d="M486 232 h-26" stroke="#2236b8" stroke-width="1.2" fill="none" />
+                <text x="490" y="256">LCP 9.7 s (lab)</text>
+              </g>
+            </svg>
+            <svg class="fig-narrow" viewBox="0 0 340 430" role="img" aria-labelledby="fig1n-t">
+              <title id="fig1n-t">Request path before the fix: browser to edge, HTML not cached, every request to the origin, TTFB up to 12 seconds; the page shipped 57 modulepreload tags and third-party scripts, TBT 1,750 ms.</title>
+              <g fill="none" stroke="#1d2622" stroke-width="1.5">
+                <rect x="10" y="10" width="200" height="58" /><rect x="10" y="118" width="200" height="58" /><rect x="10" y="226" width="200" height="58" />
+                <path d="M110 68 v46" /><path d="M105 106 l5 8 5 -8" />
+                <path d="M92 176 v46" stroke-dasharray="5 4" /><path d="M87 214 l5 8 5 -8" />
+                <path d="M128 222 v-46" /><path d="M123 184 l5 -8 5 8" />
+                <rect x="10" y="322" width="320" height="96" />
+              </g>
+              <g font-family="Literata, serif" font-size="15" fill="#1d2622"><text x="22" y="36">Mobile browser</text><text x="22" y="144">Edge</text><text x="22" y="252">Origin</text><text x="22" y="348">What the page shipped</text></g>
+              <g font-family="Martian Mono, monospace" font-size="11" fill="#4a5751"><text x="22" y="56">CrUX p75</text><text x="22" y="164">HTML not cached</text><text x="22" y="272">renders each time</text></g>
+              <g font-family="Martian Mono, monospace" font-size="11" fill="#1d2622"><text x="22" y="372">57 × modulepreload</text><text x="22" y="392">third-party scripts</text></g>
+              <g font-family="Martian Mono, monospace" font-size="11" fill="#2236b8"><text x="220" y="144">TTFB up</text><text x="220" y="160">to 12 s</text><text x="140" y="203">miss, every</text><text x="140" y="217">request</text><text x="200" y="372">TBT 1,750 ms</text><text x="200" y="392">LCP 9.7 s (lab)</text></g>
+            </svg>
+            <figcaption>Fig. 1.1 Request path before the fix, redrawn from the audit notes.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="row step">
+          <div class="marg"><b>1.1</b>Problem</div>
+          <div class="prose"><p>The home page scored 30/100 on Lighthouse mobile: FCP 6.8 s, LCP 9.7 s, TBT 1,750 ms. HTML was never cached at the edge, so TTFB reached 12 s; the page shipped 57 modulepreload tags, and third-party scripts dominated blocking time.</p></div>
+        </div>
+        <div class="row step">
+          <div class="marg"><b>1.2</b>Decision</div>
+          <div class="prose"><p>Judge by field data (CrUX p75), not by one lab run. Lab checks take the median of three cold runs and compare A/B builds side by side. Since October 2026, no performance PR merges without A/B proof.</p></div>
+        </div>
+        <div class="row step">
+          <div class="marg"><b>1.3</b>Trade-off</div>
+          <div class="prose"><p>Slower delivery. Every idea costs a measurement, and several were measured and dropped, each logged with its numbers so nobody retries it blind.</p></div>
+        </div>
+        <div class="row step">
+          <div class="marg"><b>1.4</b>Result</div>
+          <div class="prose">
+            <p>CrUX passed on mobile and desktop in October 2026.</p>
+            <table class="metrics">
+              <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Mobile LCP p75 (field)</th><td>2.94 s</td><td class="after">2.33 s</td></tr>
+                <tr><th scope="row">One hero image</th><td>1.24 MB</td><td class="after">89 KB</td></tr>
+                <tr><th scope="row">Blog font-swap CLS</th><td>0.17</td><td class="after">0.008</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <div class="row">
+        <div class="sec-no">§2 Experience</div>
+        <h2 id="exp-h">Where I have worked since 2019</h2>
+      </div>
+      <ol class="log" reversed>
+        <li><time datetime="2026-05">May 2026 – now</time><div><span class="role">Tech Lead, Frontend Engineering</span> <span class="org">Lexa Education Group (Lexawise), remote</span><p>Lead the frontend team. Set the architecture for the new product. CI that runs only what changed.</p></div></li>
+        <li><time datetime="2023-04">Apr 2023 – May 2026</time><div><span class="role">Frontend Engineer</span> <span class="org">Lexa Education Group (Lexawise), remote</span><p>Built the e-learning platform in React and Redux. Integrated ChatGPT. Took part in the move from Create React App to Vite.</p></div></li>
+        <li><time datetime="2022-11">Nov 2022 – Mar 2023</time><div><span class="role">Freelance developer</span><p>Landing pages, digital catalogs and PHP plugins for clients.</p></div></li>
+        <li><time datetime="2020-09">Sep 2020 – Nov 2022</time><div><span class="role">Web developer</span> <span class="org">Social Media Latino, UK, remote</span><p>Websites, PHP plugins, and Laravel and CodeIgniter systems.</p></div></li>
+        <li><time datetime="2019-09">Sep 2019 – Sep 2020</time><div><span class="role">Web developer</span> <span class="org">La Casita Verde, Havana</span><p>Web apps, audiovisual catalogs, and Android apps in C++.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="row"><div></div><p>Lab mockup A. Built with Astro and Spring Boot (planned). Source on GitHub.</p></footer>
+</div>
+</body>
+</html>
