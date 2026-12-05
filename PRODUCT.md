@@ -20,21 +20,21 @@ User decision (v3 rebuild):
 - **Engineering managers** deciding whether to interview. They read case studies for judgement: the problem, the decision, what was traded off, and the measured result.
 - **Freelance clients** looking for someone to build or rescue a web product (confirmed secondary audience).
 
-Markets: remote companies in the US and globally (primary), the Spanish-speaking market, and freelance work. The Russian-language version exists because Oel lives in Kaluga, Russia, not because the Russian job market is a target.
+Markets: remote companies in the US and globally (primary), the Spanish-speaking market, and freelance work. The Russian version is required by the owner (the owner lives in Kaluga, Russia); the Russian job market was not selected as a target.
 
 ## Product Purpose
 
-The personal site of Oel Estrada Campos. It presents him as a **full-stack engineer with a frontend foundation**: a senior frontend engineer and tech lead with real backend work (Java 17 + Spring Boot 3.5), moving toward Software Engineer / Full Stack roles.
+The personal site of Oel Estrada Campos. It presents Oel as a **full-stack engineer with a frontend foundation**: a senior frontend engineer and tech lead with real backend work (Java 17 + Spring Boot 3.5), moving toward Software Engineer / Full Stack roles.
 
-Success means a recruiter or EM leaves knowing what he does, at what level, with which evidence, and contacts him through the form or email.
+Success means a recruiter or EM leaves knowing what Oel does, at what level, with which evidence, and gets in touch through the form or email.
 
 ## Positioning
 
-A frontend tech lead who owns the full path: architecture and stack decisions, performance (Core Web Vitals taken from failing to passing), CI/CD, AI tooling for the team, and now the backend. The site itself is a case study: an Astro frontend plus a Spring Boot API, deployed by him, with the trade-offs written down.
+A frontend tech lead who owns the full path: architecture and stack decisions, performance (Core Web Vitals taken from failing to passing), CI/CD, AI tooling for the team, and now the backend. The site itself is a case study: an Astro frontend plus a Spring Boot API, deployed by Oel, with the trade-offs written down.
 
 ## Operating Context
 
-- Visitors usually arrive from LinkedIn, a job application, or a direct link, often on a phone first and a laptop second.
+- (Inferred, to confirm) Visitors arrive from LinkedIn, a job application or a direct link, on phone and on desktop.
 - Content is read in English by default; Spanish and Russian are full translations, not summaries.
 - A CV PDF is downloadable per language, falling back to English when a translation does not exist.
 
@@ -67,7 +67,7 @@ Confirmed achievements at Lexa Education Group (Lexawise), April 2023 – presen
 
 Earlier: freelance (Nov 2022 – Mar 2023), Social Media Latino (PHP / Laravel / CodeIgniter, Sep 2020 – Nov 2022), La Casita Verde (Havana, Sep 2019 – Sep 2020).
 
-Assets: `public/cv.pdf` (English CV, not text-extractable).
+Assets: `public/cv.pdf` (language and contents unconfirmed; not text-extractable, so it cannot be checked automatically for the discarded figures).
 
 **Do not fabricate.** The old README's percentages (−50 % load time, +40 % traffic, +30 % engagement), "15+ web applications" and "6+ years" are discarded by the owner. No testimonials, client logos or traffic numbers exist.
 

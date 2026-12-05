@@ -76,26 +76,26 @@ check.
 - **Primary action:** Read the case studies
 - **Secondary action:** Download CV
 
-`[PREGUNTA]` Should the hero say how many years? LinkedIn says "5+", the old
-README said "6+", and dates from September 2019 add up to 7. I wrote "Since
-2019" so I don't have to pick a number.
+`[PREGUNTA]` Should the hero state a number of years of experience? For now
+it says "Since 2019".
 
 ---
 
 ## 4. About
 
 > I started in Havana in 2019, building web catalogs and small Android apps in
-> C++, then spent two years on PHP backends with Laravel and CodeIgniter for a
-> UK company. Since April 2023 I've worked on Lexawise, an e-learning platform
+> C++, then built websites, PHP plugins and tools, and maintained Laravel and
+> CodeIgniter systems for a UK company. Since April 2023 I've worked on Lexawise, an e-learning platform
 > for real-estate exam prep, first as a frontend engineer and, since May 2026,
 > as the tech lead of the frontend team.
 >
 > Day to day that means architecture and stack decisions, code review,
 > mentoring, and the unglamorous work that keeps a team fast: CI pipelines
 > that only run when they should, a build tool migration, and AI skills and
-> agents for Claude, Codex and Copilot that make TDD the default.
+> agents for Claude, Codex and Copilot that support TDD and other engineering
+> practices.
 >
-> I'm moving toward full-stack and software engineering roles. I'm studying
+> I'm extending my work toward the backend. I'm studying
 > Java 17 and Spring Boot 3.5 and applying them as I go. This site's contact
 > API is the first public piece of that.
 >
@@ -152,9 +152,7 @@ Sep 2020 – Nov 2022 · Remote, England
 - Built interactive websites, landing pages and internal tools.
 - Wrote PHP plugins and scripts for internal features; integrated APIs and maintained Laravel and CodeIgniter systems.
 
-`[PREGUNTA]` LinkedIn mentions a "FaucetScript" for the platform. Should I
-keep it or leave it out? Crypto faucets can raise eyebrows with some
-recruiters.
+`[PREGUNTA]` LinkedIn lists one more item for this role. Include it or not?
 
 ### Web Developer · La Casita Verde
 
@@ -225,10 +223,11 @@ They come from `docs/projects-backlog.md` and get added as each MVP ships.
 
 Grouped by how I use it, not as a logo wall.
 
-- **Daily:** TypeScript, React, Next.js, Redux, Tailwind CSS, Styled Components, Vite.
+- **Current role:** TypeScript, Next.js, Tailwind CSS.
+- **Lexawise platform (2023–2026):** React, Redux, Styled Components, Vite.
 - **Backend:** Java 17 and Spring Boot 3.5 (studying and applying); PHP with Laravel and CodeIgniter (2020–2023).
 - **Quality and delivery:** GitHub Actions, code review, TDD, Core Web Vitals and Lighthouse, accessibility and semantic HTML, SEO.
-- **AI in the workflow:** skills and agents for Claude, Codex and GitHub Copilot; the ChatGPT API in production.
+- **AI in the workflow:** skills and agents for Claude, Codex and GitHub Copilot; ChatGPT integrated into the Lexawise platform.
 - **Design:** Figma.
 
 `[PREGUNTA]` The old README also lists React Testing Library, Jest, Vitest,
@@ -245,7 +244,7 @@ you still use or could defend in an interview? I'll only add those.
 - **Submit:** Send message
 - **Sending:** Sending…
 - **Success:** Thanks, your message is on its way. I'll reply to the address you gave.
-- **Validation errors:** "Enter your name." · "Enter a valid email address." · "Write a message of at least 20 characters."
+- **Validation errors:** "Enter your name." · "Enter a valid email address." · "Write a message of at least {min} characters." (the minimum is decided in phase 5, when the API validation is designed)
 - **API down / rate limited:** The form isn't available right now. Email me directly at oelestradacampos@gmail.com.
 - **Other channels:** Email · Telegram (@Oel_Estrada) · Phone / WhatsApp
 
