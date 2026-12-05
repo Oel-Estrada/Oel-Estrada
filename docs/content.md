@@ -69,14 +69,15 @@ it becomes the fallback, as the brief planned.
 - **Headline:** Frontend tech lead. Full-stack by design.
 - **Lead:** the one-sentence positioning above.
 - **Facts row** (no badges, plain text):
-    - Since 2019 building for the web
+    - {years} years building for the web
     - Leading frontend at Lexa Education Group since May 2026
     - Kaluga, Russia · remote for US teams
 - **Primary action:** Read the case studies
 - **Secondary action:** Download CV
 
-`[PREGUNTA]` Should the hero state a number of years of experience? For now
-it says "Since 2019".
+Decision (owner, 2026-12-06): show every year on the CV and LinkedIn, counted
+from the first job in September 2019 (7 in December 2026). `{years}` is
+computed at build time from that date, so the number never goes stale.
 
 ---
 
@@ -101,10 +102,12 @@ it says "Since 2019".
 >
 > I hold a degree in Computer Engineering from CUJAE (Havana).
 
-`[PREGUNTA]` Can I name Lexawise's niche ("real-estate exam prep")? I took it
-from the company's public posts on LinkedIn.
+Naming Lexawise's niche ("real-estate exam prep") approved by the owner on
+2026-12-06.
 `[PREGUNTA]` The degree: the old README says "Bachelor's Degree in Computer
-Engineering, 2017–2021". Is that the exact title and dates?
+Engineering", CUJAE, 2017–2021 (in Spanish, Ingeniería Informática). The CV
+PDF can't be read as text here and LinkedIn wasn't reachable, so the owner
+confirms the title and the years.
 
 ---
 
@@ -250,9 +253,8 @@ teammates' names.
 
 #### c) AI agents that write the failing test first
 
-- **Problem.** `[PREGUNTA]` My reading of why you built it: AI-assisted
-  code tends to write tests that confirm the implementation instead of the
-  requirement. Is that the reason?
+- **Problem.** `[PREGUNTA]` A draft was proposed to the owner in chat;
+  nothing goes here until the owner approves the wording.
 - **Decision.** A four-agent pipeline (spec writer → test author →
   implementer → reviewer) with hooks that gate each step. The test author
   writes failing tests from the spec without reading the implementation, one
@@ -288,10 +290,8 @@ teammates' names.
 
 #### e) My first Spring Boot feature: a field-data collector for Web Vitals
 
-- **Problem.** `[PREGUNTA]` My reading: CrUX reports on a rolling 28-day
-  window and only for pages with enough traffic, so the team needed its own
-  field data to see a change's effect within days. Is that the reason you
-  built it?
+- **Problem.** `[PREGUNTA]` A draft was proposed to the owner in chat;
+  nothing goes here until the owner approves the wording.
 - **Decision.** A real-user-monitoring endpoint in the company's Spring Boot
   backend: an entity and Flyway migration, a controller and service, a
   rate-limit interceptor, an asynchronous writer, and a scheduled job that
@@ -315,13 +315,16 @@ Grouped by how I use it, not as a logo wall.
 - **Current role:** TypeScript, Next.js, Tailwind CSS.
 - **Lexawise platform (2023–2026):** React, Redux, Styled Components, Vite.
 - **Backend:** Java 17 and Spring Boot 3.5 (studying and applying); PHP with Laravel and CodeIgniter (2020–2023).
+- **Testing:** Jest and Vitest with React Testing Library; Mock Service Worker for API mocks.
 - **Quality and delivery:** GitHub Actions, code review, TDD, Core Web Vitals and Lighthouse, accessibility and semantic HTML, SEO.
 - **AI in the workflow:** skills and agents for Claude, Codex and GitHub Copilot; ChatGPT integrated into the Lexawise platform.
 - **Design:** Figma.
 
-`[PREGUNTA]` The old README also lists React Testing Library, Jest, Vitest,
-Mock Service Worker, Zustand, GraphQL, SASS, Python and C++. Which ones do
-you still use or could defend in an interview? I'll only add those.
+The old README also listed Zustand, GraphQL, SASS, Python and C++. The
+testing tools above are in use in the Lexawise repos and in postboard
+(checked 2026-12-06); Zustand, GraphQL and SASS appear in none of them, and
+Python has no evidence, so they stay out. C++ shows up only in the 2019–2023
+roles, where the experience section already names it.
 
 ---
 

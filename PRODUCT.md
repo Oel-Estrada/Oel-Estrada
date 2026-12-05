@@ -71,7 +71,7 @@ Earlier: freelance (Nov 2022 – Mar 2023), Social Media Latino (PHP / Laravel /
 
 Assets: `public/cv.pdf` (Spanish CV; not text-extractable; the owner does not remember whether it contains the discarded figures, so check it by eye before linking it).
 
-**Do not fabricate.** The old README's percentages (−50 % load time, +40 % traffic, +30 % engagement), "15+ web applications" and "6+ years" are discarded by the owner. No testimonials, client logos or traffic numbers exist.
+**Do not fabricate.** The old README's percentages (−50 % load time, +40 % traffic, +30 % engagement), "15+ web applications" and "6+ years" are discarded by the owner. Years of experience are shown only as computed from the first job (September 2019) at build time. No testimonials, client logos or traffic numbers exist.
 
 ## Product Principles
 
