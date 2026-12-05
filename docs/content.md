@@ -21,18 +21,16 @@ until it is answered or removed.
 **One sentence**
 
 > I lead the frontend team at Lexawise, where I set the architecture for our
-> next product and took a failing site to passing Core Web Vitals; I also
-> build the backend in Java and Spring Boot, starting with this site's API.
+> next product and took a failing site to passing Core Web Vitals. Now I'm
+> adding the backend: Java and Spring Boot, starting with this site's API.
 
 Alternatives, if the first one doesn't land:
 
 - "I build the whole request path, and I start at the browser."
 - "Frontend depth, backend range."
 
-`[PREGUNTA]` Where have you shipped Java / Spring Boot so far: only personal
-projects (this API, the backlog), or also at Lexa (for example `lexa-be`)? The
-sentence above only claims "this site's API". If you also have production
-backend work, I'll say so; if not, the copy stays this modest.
+Java scope (confirmed): first contributions to Lexa's Spring Boot backend,
+still small, plus this site's API. The copy never claims more than that.
 
 ---
 
@@ -49,13 +47,14 @@ backend work, I'll say so; if not, the copy stays this modest.
 | nav.skip        | Skip to content                                     |
 | footer.built    | Built with Astro and Spring Boot. Source on GitHub. |
 | footer.location | Kaluga, Russia · Remote, UTC+3                      |
+| footer.linkedin | LinkedIn                                            |
+| footer.github   | GitHub                                              |
 | cv.download     | Download CV (PDF)                                   |
-| cv.fallback     | Only available in English                           |
+| cv.fallback     | Available in Spanish only                           |
 
-`[PREGUNTA]` "Source on GitHub" needs a GitHub link, but you didn't pick
-LinkedIn or GitHub as contact channels. Should they show up anyway, in the
-footer at least? For recruiters, LinkedIn is usually the first thing they
-check.
+The only CV that exists is in Spanish, so for now `/en/` and `/ru/` offer it
+with the "Available in Spanish only" note. When there's an English version,
+it becomes the fallback, as the brief planned.
 
 **Meta (home)**
 
@@ -96,8 +95,9 @@ it says "Since 2019".
 > practices.
 >
 > I'm extending my work toward the backend. I'm studying
-> Java 17 and Spring Boot 3.5 and applying them as I go. This site's contact
-> API is the first public piece of that.
+> Java 17 and Spring Boot 3.5 and applying them as I go: I've made my first
+> contributions to Lexa's backend, and this site's contact API is the first
+> public piece.
 >
 > I hold a degree in Computer Engineering from CUJAE (Havana).
 
@@ -133,9 +133,8 @@ Apr 2023 – May 2026 · Remote, US
 - Worked with marketing on SEO: user flow, sales and bounce rate.
 - Designed interfaces and interactive prototypes in Figma; implemented animations; refactored for semantics and accessibility.
 
-`[PREGUNTA]` Do you have any number you can publish for the CRA→Vite
-migration (build time before and after) or for the CWV work (LCP, INP and CLS
-before and after, at p75)? Without numbers, those bullets stay qualitative.
+Figures for these bullets (CWV, CI) are under review with the owner before
+publishing. Until approved, the bullets stay qualitative.
 
 ### Freelance Developer · Self-employed
 
@@ -151,8 +150,6 @@ Sep 2020 – Nov 2022 · Remote, England
 
 - Built interactive websites, landing pages and internal tools.
 - Wrote PHP plugins and scripts for internal features; integrated APIs and maintained Laravel and CodeIgniter systems.
-
-`[PREGUNTA]` LinkedIn lists one more item for this role. Include it or not?
 
 ### Web Developer · La Casita Verde
 
@@ -190,28 +187,28 @@ Lighthouse report); if it doesn't exist yet, it says so.
   unit and web-layer integration tests. The real figures go here, with a
   link to the report.
 
-### 6.2 Previous or freelance work
+### 6.2 Personal projects
 
-`[PREGUNTA]` Which projects from freelance work, Social Media Latino or La
-Casita Verde can you show, and what can you say about each (client, problem,
-what you built, any outcome you can verify)? Without that I won't write
-anything here.
+Material from freelance work and earlier jobs is lost, so this section is
+built from current personal repos (reviewed 2026-12-06):
 
-### 6.3 Lexawise work (proposed)
+- **postboard** (public): users, posts and a validated create form against
+  JSONPlaceholder. React 19, TypeScript, Vite, zod, Vitest + MSW,
+  Playwright. Ready once it has a deployed URL. Written up without naming
+  the company that set the exercise.
+- **dev-flow-bot** (private): a Discord bot that posts GitHub webhook events
+  (PRs, reviews). Spring Boot 4 on Java 21, Docker, JUnit. The only personal
+  Java piece. Needs cleanup before it goes public (see the backlog).
+- **torneo** (private): pool tournament manager (knockout, league or both).
+  React, TypeScript, Vitest. Needs a README, deploy and more tests.
 
-Not in your list of categories, but it's the strongest material you have.
-Candidates, if you can tell them publicly:
+### 6.3 Lexawise work
 
-1. **From failing to passing Core Web Vitals.** Problem → diagnosis →
-   changes → before/after p75.
-2. **Architecture of the new product** (public site + back office): the
-   options considered and why you chose this stack.
-3. **AI skills and agents for the team** (Claude, Codex, Copilot): which
-   practices they encode (TDD) and how the team uses them.
-4. **CRA → Vite** and **CI/CD that only runs when it should.**
-
-`[PREGUNTA]` Can I write any of these, given confidentiality? Which ones, and
-with what figures?
+Drafts are under review with the owner and are not stored in this public
+repo until each one is approved, along with the figures it may disclose.
+Topics: Core Web Vitals, CI/CD path filtering, AI agents for spec-first
+TDD, the new product's architecture, and a small Spring Boot feature in the
+company backend.
 
 ### 6.4 New projects
 
@@ -239,20 +236,19 @@ you still use or could defend in an interview? I'll only add those.
 ## 8. Contact
 
 - **Heading:** Get in touch
-- **Lead:** Hiring for a frontend or full-stack role, or need help with a web product? Write to me and I'll reply within two working days.
+- **Lead:** Questions about my work, a project, or something on this site? Write to me and I'll reply within two working days.
 - **Form fields:** Name · Email · Message · (hidden honeypot)
 - **Submit:** Send message
 - **Sending:** Sending…
 - **Success:** Thanks, your message is on its way. I'll reply to the address you gave.
 - **Validation errors:** "Enter your name." · "Enter a valid email address." · "Write a message of at least {min} characters." (the minimum is decided in phase 5, when the API validation is designed)
 - **API down / rate limited:** The form isn't available right now. Email me directly at oelestradacampos@gmail.com.
-- **Other channels:** Email · Telegram (@Oel_Estrada) · Phone / WhatsApp
+- **Other channels:** Email · Telegram (@Oel_Estrada) · Phone / WhatsApp · LinkedIn · GitHub
 
-`[PREGUNTA]` "Within two working days": is that a promise you can keep, or
-should I remove it?
-`[PREGUNTA]` Should the site use the email `oelestradacampos@gmail.com` (the
-one in the old README), or one on your domain (for example
-`hello@oelestrada.ru`)? The API will send to whichever you choose.
+Decision: the site shows and receives mail at `oelestradacampos@gmail.com`.
+A domain address can replace it later without touching the copy, since it
+lives in a single constant. How the API sends mail (SMTP provider, sender
+address) is decided in phase 5.
 
 ---
 

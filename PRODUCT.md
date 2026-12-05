@@ -24,9 +24,11 @@ Markets: remote companies in the US and globally (primary), the Spanish-speaking
 
 ## Product Purpose
 
-The personal site of Oel Estrada Campos. It presents Oel as a **full-stack engineer with a frontend foundation**: a senior frontend engineer and tech lead with real backend work (Java 17 + Spring Boot 3.5), moving toward Software Engineer / Full Stack roles.
+The personal site of Oel Estrada Campos. It presents Oel as a **full-stack engineer with a frontend foundation**: a senior frontend engineer and tech lead growing into the backend (Java 17 + Spring Boot 3.5: first contributions to Lexa's backend, plus this site's API).
 
-Success means a recruiter or EM leaves knowing what Oel does, at what level, with which evidence, and gets in touch through the form or email.
+The owner is **not actively job hunting**. The site exists for web presence and as a place to publish new full-stack projects. Copy must not signal a job search or availability.
+
+Success means a recruiter, EM or client leaves knowing what Oel does, at what level, with which evidence, and gets in touch through the form or email.
 
 ## Positioning
 
@@ -36,15 +38,15 @@ A frontend tech lead who owns the full path: architecture and stack decisions, p
 
 - (Inferred, to confirm) Visitors arrive from LinkedIn, a job application or a direct link, on phone and on desktop.
 - Content is read in English by default; Spanish and Russian are full translations, not summaries.
-- A CV PDF is downloadable per language, falling back to English when a translation does not exist.
+- A CV PDF is downloadable per language. Only a Spanish CV exists today (`public/cv.pdf`), so every language offers it, labelled as Spanish, until an English one exists and becomes the fallback.
 
 ## Capabilities and Constraints
 
 - Sections: home/hero, about, experience (timeline), case studies, stack, contact, and a terminal-style 404. A blog is prepared in the structure but hidden.
 - Case studies follow problem → decision → trade-off → measurable result, stored as translated content collections.
 - Contact form posts to the Spring Boot API; when the API is down, the page shows the email as fallback.
-- Public contact channels (confirmed): email, contact form, Telegram, phone / WhatsApp.
-- **Undecided:** whether LinkedIn and GitHub links appear on the site (not selected in the first round; to confirm).
+- Public contact channels (confirmed): email (`oelestradacampos@gmail.com`, no domain mailbox yet), contact form, Telegram, phone / WhatsApp, LinkedIn, GitHub.
+- Reply-time promise on the contact section: two working days (confirmed).
 
 ## Brand Commitments
 
@@ -67,7 +69,7 @@ Confirmed achievements at Lexa Education Group (Lexawise), April 2023 – presen
 
 Earlier: freelance (Nov 2022 – Mar 2023), Social Media Latino (PHP / Laravel / CodeIgniter, Sep 2020 – Nov 2022), La Casita Verde (Havana, Sep 2019 – Sep 2020).
 
-Assets: `public/cv.pdf` (language and contents unconfirmed; not text-extractable, so it cannot be checked automatically for the discarded figures).
+Assets: `public/cv.pdf` (Spanish CV; not text-extractable; the owner does not remember whether it contains the discarded figures, so check it by eye before linking it).
 
 **Do not fabricate.** The old README's percentages (−50 % load time, +40 % traffic, +30 % engagement), "15+ web applications" and "6+ years" are discarded by the owner. No testimonials, client logos or traffic numbers exist.
 

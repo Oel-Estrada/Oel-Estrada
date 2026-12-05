@@ -83,6 +83,25 @@ OpenAPI, JUnit tests and Testcontainers when there is a database.
 
 ---
 
+## 0. Existing projects to polish first
+
+Cheaper than starting from zero, and they already have history.
+
+- **dev-flow-bot** (Spring Boot 4, Java 21, private). This is the quickest
+  Java proof.
+    - Update the README: it still describes a `!ping` command and Java 17.
+    - Verify the `X-Hub-Signature-256` header on the webhook endpoints.
+    - Add GitHub Actions (build + tests).
+    - Scan the full history for secrets, then make the repo public.
+    - Deploy as a Docker image on Apps.
+- **postboard** (React 19, public).
+    - Deploy it (static App).
+    - Add CI.
+    - Keep the name of the company that set the exercise out of the README.
+- **torneo** (React, private).
+    - Write a real README and deploy as a static App.
+    - Add tests for the bracket and league logic.
+
 ## Hosting once there is more than one backend
 
 Rough comparison to redo with verified prices in phase 6:
