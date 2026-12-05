@@ -116,7 +116,7 @@ Most recent first. Bullets are rewritten from LinkedIn without adding claims.
 
 May 2026 – present · Remote, US
 
-- Lead the frontend team: code review, mentoring, and coordination with product, design and marketing.
+- Lead the frontend team: code review, mentoring, and coordination with product, design and marketing. Since February 2026: 855 merged PRs, 494 reviews of others' PRs.
 - Defined the architecture and stack for the company's new product, a public site plus a back office, chosen to fit the business model.
 - Built AI skills and agents for Claude, Codex and GitHub Copilot that bring TDD and other engineering practices into the team's daily work.
 - Took the site's Core Web Vitals from failing to passing on every metric.
@@ -128,13 +128,15 @@ May 2026 – present · Remote, US
 Apr 2023 – May 2026 · Remote, US
 
 - Built the Lexawise e-learning platform with React, Redux and Styled Components.
-- Planned and ran the migration from Create React App to Vite.
+- Took part in the migration from Create React App to Vite: prerendering for the glossary and blog, recovery from failed chunk preloads, and the later upgrade to Vite 7.
 - Integrated ChatGPT into the platform.
 - Worked with marketing on SEO: user flow, sales and bounce rate.
 - Designed interfaces and interactive prototypes in Figma; implemented animations; refactored for semantics and accessibility.
 
-Figures for these bullets (CWV, CI) are under review with the owner before
-publishing. Until approved, the bullets stay qualitative.
+Activity on GitHub since the organisation moved there in February 2026:
+855 merged PRs authored and 494 PRs by others reviewed (counted 2026-12-06
+with `gh` search across the organisation). Shown with its date; refreshed by
+hand with `pnpm stats:prs` (a local script using the owner's `gh` login), not at build time, so no GitHub token lives in CI or on Timeweb.
 
 ### Freelance Developer · Self-employed
 
@@ -202,13 +204,94 @@ built from current personal repos (reviewed 2026-12-06):
 - **torneo** (private): pool tournament manager (knockout, league or both).
   React, TypeScript, Vitest. Needs a README, deploy and more tests.
 
-### 6.3 Lexawise work
+### 6.3 Lexawise work (approved by the owner on 2026-12-06)
 
-Drafts are under review with the owner and are not stored in this public
-repo until each one is approved, along with the figures it may disclose.
-Topics: Core Web Vitals, CI/CD path filtering, AI agents for spec-first
-TDD, the new product's architecture, and a small Spring Boot feature in the
-company backend.
+Disclosure rule: technical facts and figures only. No cloud provider names,
+analytics vendors, internal hosts, ticket IDs, traffic or revenue facts, or
+teammates' names.
+
+#### a) Core Web Vitals: from 30/100 to passing field data
+
+- **Problem.** The Lexawise home page scored 30/100 on Lighthouse mobile
+  (FCP 6.8 s, LCP 9.7 s, TBT 1,750 ms) and 53/100 on desktop.
+- **Diagnosis.** HTML was never cached at the edge, so TTFB reached 12 s;
+  the page shipped 57 `modulepreload` tags; third-party scripts dominated
+  blocking time.
+- **Decision.** Judge by field data (CrUX p75), not by one lab run. For lab
+  checks, take the median of three cold runs and compare A/B builds side by
+  side. Since October 2026 no performance PR merges without A/B proof.
+- **Trade-off.** Slower delivery: every idea costs a measurement, and several
+  were measured and dropped (each one logged with its numbers, so nobody
+  retries it blind).
+- **Result.** CrUX passed on mobile and desktop in October 2026; mobile LCP
+  p75 went from 2.94 s to 2.33 s. One hero image went from 1.24 MB to 89 KB
+  (−93 %); blog font-swap CLS from 0.17 to 0.008. Mobile LCP slipped back
+  over the threshold in November, when network round-trip times in the field
+  data more than doubled; as of 2026-12-06 CrUX passes again (mobile LCP
+  2.3 s, CLS 0) and Lighthouse mobile reads 68 performance, 100 accessibility,
+  100 best practices and 100 SEO.
+
+#### b) CI that runs only what changed
+
+- **Problem.** Every PR waited about 10 minutes for the full pipeline,
+  whatever it touched.
+- **Decision.** Path filters decide which jobs run; lint and tests run in
+  parallel on cached dependencies; Jest runs only tests related to the
+  changed files; a client-only bundle check (96 s) replaces the full build
+  (about 10 min) on PRs; end-to-end tests run only on release PRs or when
+  labelled.
+- **Trade-off.** Filters can miss a dependency. A nightly full run on `main`
+  is the safety net.
+- **Result.** PR pipeline from about 10 min to 6 min 13 s with cold caches
+  and about 4 min warm. Lint from 72 s to 3 s; dependency setup from 206 s
+  to 18–28 s.
+
+#### c) AI agents that write the failing test first
+
+- **Problem.** AI-assisted code tends to write tests that confirm the
+  implementation instead of the requirement.
+- **Decision.** A four-agent pipeline (spec writer → test author →
+  implementer → reviewer) with hooks that gate each step. The test author
+  writes failing tests from the spec without reading the implementation, one
+  per acceptance criterion. One set of agent and skill definitions serves
+  Claude, Codex and Copilot (Codex went from 10 duplicated agents to 6 that
+  point at the shared files).
+- **Trade-off.** More ceremony per feature, and the spec has to be written
+  first.
+- **Result.** Qualitative only: there is no productivity metric, and none is
+  claimed. The pipeline is the default way new features start in the new
+  product.
+
+#### d) Architecture of the new product: a static student app and a back office
+
+- **Problem.** The company's new product needed a student-facing app and an
+  admin back office, built by a small team, fast on mobile.
+- **Decision.** An Nx + pnpm monorepo with two Next.js 16 / React 19 /
+  Tailwind v4 apps. Static export with no Node server. Radix primitives for
+  the student app, Ant Design for the admin. One design-token source. Each
+  decision lives in an ADR, and every claim in an ADR is graded MEASURED,
+  READ or INFERRED, so readers know what was tested and what was assumed.
+- **Trade-off.** Static export gives up server rendering per request and
+  pushes dynamic work to the client and the API. Two UI libraries mean two
+  sets of conventions, accepted because admin density and student-facing
+  polish pull in different directions.
+- **Result.** `[PENDIENTE]` A measurable result once there is one to publish
+  (for example Lighthouse or CrUX for the student app at launch).
+
+#### e) My first Spring Boot feature: a field-data collector for Web Vitals
+
+- **Problem.** CrUX reports with a 28-day lag and only for pages with
+  enough traffic; the team needed its own field data to see the effect of a
+  change within days.
+- **Decision.** A real-user-monitoring endpoint in the company's Spring Boot
+  backend: an entity and Flyway migration, a controller and service, a
+  rate-limit interceptor, an asynchronous writer, and a scheduled job that
+  deletes expired rows.
+- **Trade-off.** Storing our own metrics means owning retention and abuse
+  protection, hence the rate limit and the cleanup job.
+- **Result.** One small feature built end to end with unit and integration
+  tests (about 1,570 lines across three commits). Small on purpose; it's the
+  bridge between my performance work and the backend.
 
 ### 6.4 New projects
 
