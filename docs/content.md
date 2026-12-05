@@ -65,7 +65,7 @@ it becomes the fallback, as the brief planned.
 
 ## 3. Hero
 
-- **Eyebrow:** Oel Estrada Campos · Tech Lead, Frontend Engineering at Lexawise
+- **Masthead** (site identity, not a label above the headline): Oel Estrada Campos · Tech Lead, Frontend Engineering at Lexawise
 - **Headline:** Frontend tech lead. Full-stack by design.
 - **Lead:** the one-sentence positioning above.
 - **Facts row** (no badges, plain text):
@@ -116,7 +116,7 @@ Most recent first. Bullets are rewritten from LinkedIn without adding claims.
 
 May 2026 – present · Remote, US
 
-- Lead the frontend team: code review, mentoring, and coordination with product, design and marketing. Since February 2026: 855 merged PRs, 494 reviews of others' PRs.
+- Lead the frontend team: code review, mentoring, and coordination with product, design and marketing.
 - Defined the architecture and stack for the company's new product, a public site plus a back office, chosen to fit the business model.
 - Built AI skills and agents for Claude, Codex and GitHub Copilot that bring TDD and other engineering practices into the team's daily work.
 - Took the site's Core Web Vitals from failing to passing on every metric.
@@ -133,9 +133,11 @@ Apr 2023 – May 2026 · Remote, US
 - Worked with marketing on SEO: user flow, sales and bounce rate.
 - Designed interfaces and interactive prototypes in Figma; implemented animations; refactored for semantics and accessibility.
 
-Activity on GitHub since the organisation moved there in February 2026:
-855 merged PRs authored and 494 PRs by others reviewed (counted 2026-12-06
-with `gh` search across the organisation). Shown with its date; refreshed by
+**Lexa, across both roles:** since the organisation moved to GitHub in
+February 2026, 855 merged PRs authored and 494 PRs by others reviewed
+(counted 2026-12-06 with `gh` search across the organisation; earlier years
+were on another host and aren't counted). Shown under the company heading,
+not under one role, with its date; refreshed by
 hand with `pnpm stats:prs` (a local script using the owner's `gh` login), not at build time, so no GitHub token lives in CI or on Timeweb.
 
 ### Freelance Developer · Self-employed
@@ -248,8 +250,9 @@ teammates' names.
 
 #### c) AI agents that write the failing test first
 
-- **Problem.** AI-assisted code tends to write tests that confirm the
-  implementation instead of the requirement.
+- **Problem.** `[PREGUNTA]` My reading of why you built it: AI-assisted
+  code tends to write tests that confirm the implementation instead of the
+  requirement. Is that the reason?
 - **Decision.** A four-agent pipeline (spec writer → test author →
   implementer → reviewer) with hooks that gate each step. The test author
   writes failing tests from the spec without reading the implementation, one
@@ -259,13 +262,15 @@ teammates' names.
 - **Trade-off.** More ceremony per feature, and the spec has to be written
   first.
 - **Result.** Qualitative only: there is no productivity metric, and none is
-  claimed. The pipeline is the default way new features start in the new
-  product.
+  claimed. `[PREGUNTA]` Is the pipeline how every new feature starts in the
+  new product, or only some?
 
 #### d) Architecture of the new product: a static student app and a back office
 
 - **Problem.** The company's new product needed a student-facing app and an
-  admin back office, built by a small team, fast on mobile.
+  admin back office. The two had opposite inputs: the student app had a
+  Figma design and no table requirement; the admin had a table requirement
+  and no designs.
 - **Decision.** An Nx + pnpm monorepo with two Next.js 16 / React 19 /
   Tailwind v4 apps. Static export with no Node server. Radix primitives for
   the student app, Ant Design for the admin. One design-token source. Each
@@ -273,16 +278,20 @@ teammates' names.
   READ or INFERRED, so readers know what was tested and what was assumed.
 - **Trade-off.** Static export gives up server rendering per request and
   pushes dynamic work to the client and the API. Two UI libraries mean two
-  sets of conventions, accepted because admin density and student-facing
-  polish pull in different directions.
+  theming conventions and two update paths. One library for both was
+  rejected: it meant either overriding a design system to reach the Figma
+  output or hand-building the tables a library already ships. A measured
+  cost stays on record too: about 128 KB of the admin library's CSS is
+  inlined into each page.
 - **Result.** `[PENDIENTE]` A measurable result once there is one to publish
   (for example Lighthouse or CrUX for the student app at launch).
 
 #### e) My first Spring Boot feature: a field-data collector for Web Vitals
 
-- **Problem.** CrUX reports with a 28-day lag and only for pages with
-  enough traffic; the team needed its own field data to see the effect of a
-  change within days.
+- **Problem.** `[PREGUNTA]` My reading: CrUX reports on a rolling 28-day
+  window and only for pages with enough traffic, so the team needed its own
+  field data to see a change's effect within days. Is that the reason you
+  built it?
 - **Decision.** A real-user-monitoring endpoint in the company's Spring Boot
   backend: an entity and Flyway migration, a controller and service, a
   rate-limit interceptor, an asynchronous writer, and a scheduled job that
