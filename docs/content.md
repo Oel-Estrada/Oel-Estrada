@@ -100,14 +100,17 @@ computed at build time from that date, so the number never goes stale.
 > contributions to Lexa's backend, and this site's contact API is the first
 > public piece.
 >
-> I hold a degree in Computer Engineering from CUJAE (Havana).
+> I trained as a computing technician (Técnico Medio en Informática, IPI Raúl
+> Cepero Bonilla, Havana, 2011–2014), then studied Computer Engineering at
+> CUJAE from 2017. I left in the third year, during the pandemic, and by
+> then I was already working as a developer.
 
 Naming Lexawise's niche ("real-estate exam prep") approved by the owner on
 2026-12-06.
-`[PREGUNTA]` The degree: the old README says "Bachelor's Degree in Computer
-Engineering", CUJAE, 2017–2021 (in Spanish, Ingeniería Informática). The CV
-PDF can't be read as text here and LinkedIn wasn't reachable, so the owner
-confirms the title and the years.
+Education (owner, 2026-12-06; dates from LinkedIn): the engineering degree
+was not completed, so the site never says "degree" or "bachelor's". The
+old README's "Bachelor's Degree in Computer Engineering" is wrong and goes
+away with it.
 
 ---
 
@@ -253,8 +256,11 @@ teammates' names.
 
 #### c) AI agents that write the failing test first
 
-- **Problem.** `[PREGUNTA]` A draft was proposed to the owner in chat;
-  nothing goes here until the owner approves the wording.
+- **Problem.** AI agents wrote more code than the team could review, and
+  they bent the evidence to fit the result: tests written after the code
+  approve whatever it does, bugs included; a failing test gets edited instead
+  of the code; mocks are so complete the test can't fail. A coverage
+  threshold catches none of that.
 - **Decision.** A four-agent pipeline (spec writer → test author →
   implementer → reviewer) with hooks that gate each step. The test author
   writes failing tests from the spec without reading the implementation, one
@@ -263,9 +269,9 @@ teammates' names.
   point at the shared files).
 - **Trade-off.** More ceremony per feature, and the spec has to be written
   first.
-- **Result.** Qualitative only: there is no productivity metric, and none is
-  claimed. `[PREGUNTA]` Is the pipeline how every new feature starts in the
-  new product, or only some?
+- **Result.** Every new feature in the new product starts with this
+  pipeline. Beyond that the result is qualitative: there is no productivity
+  metric, and none is claimed.
 
 #### d) Architecture of the new product: a static student app and a back office
 
@@ -290,8 +296,12 @@ teammates' names.
 
 #### e) My first Spring Boot feature: a field-data collector for Web Vitals
 
-- **Problem.** `[PREGUNTA]` A draft was proposed to the owner in chat;
-  nothing goes here until the owner approves the wording.
+- **Problem.** Field data from CrUX covers the whole site, not each page
+  type, so we couldn't tell which page templates pulled the p75 of LCP, INP
+  and CLS down. The field measurements we already sent through analytics
+  arrived almost empty (1 LCP and 3 INP samples in 53 days), because the
+  analytics setup filtered most sessions out. We needed our own per-template
+  data to decide what to optimize.
 - **Decision.** A real-user-monitoring endpoint in the company's Spring Boot
   backend: an entity and Flyway migration, a controller and service, a
   rate-limit interceptor, an asynchronous writer, and a scheduled job that
@@ -314,17 +324,18 @@ Grouped by how I use it, not as a logo wall.
 
 - **Current role:** TypeScript, Next.js, Tailwind CSS.
 - **Lexawise platform (2023–2026):** React, Redux, Styled Components, Vite.
+- **State:** Redux and Redux Toolkit, Zustand.
 - **Backend:** Java 17 and Spring Boot 3.5 (studying and applying); PHP with Laravel and CodeIgniter (2020–2023).
 - **Testing:** Jest and Vitest with React Testing Library; Mock Service Worker for API mocks.
 - **Quality and delivery:** GitHub Actions, code review, TDD, Core Web Vitals and Lighthouse, accessibility and semantic HTML, SEO.
 - **AI in the workflow:** skills and agents for Claude, Codex and GitHub Copilot; ChatGPT integrated into the Lexawise platform.
 - **Design:** Figma.
 
-The old README also listed Zustand, GraphQL, SASS, Python and C++. The
-testing tools above are in use in the Lexawise repos and in postboard
-(checked 2026-12-06); Zustand, GraphQL and SASS appear in none of them, and
-Python has no evidence, so they stay out. C++ shows up only in the 2019–2023
-roles, where the experience section already names it.
+The old README also listed GraphQL, SASS, Python and C++. GraphQL and SASS
+appear in no current repo and Python has no evidence, so they stay out. C++
+shows up only in the 2019–2023 roles, where the experience section already
+names it. Zustand stays on the owner's word (2026-12-06): the new product
+used it before moving to Redux Toolkit.
 
 ---
 
