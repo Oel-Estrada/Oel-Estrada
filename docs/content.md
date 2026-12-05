@@ -102,12 +102,12 @@ computed at build time from that date, so the number never goes stale.
 >
 > I trained as a computing technician (Técnico Medio en Informática, IPI Raúl
 > Cepero Bonilla, Havana, 2011–2014), then studied Computer Engineering at
-> CUJAE from 2017. I left in the third year, during the pandemic, and by
-> then I was already working as a developer.
+> CUJAE from 2017. I left in the third year, during the pandemic.
 
 Naming Lexawise's niche ("real-estate exam prep") approved by the owner on
 2026-12-06.
-Education (owner, 2026-12-06; dates from LinkedIn): the engineering degree
+`[PREGUNTA]` Education wording drafted from the owner's explanation
+(2026-12-06; dates from LinkedIn), pending the owner's yes. The degree
 was not completed, so the site never says "degree" or "bachelor's". The
 old README's "Bachelor's Degree in Computer Engineering" is wrong and goes
 away with it.
@@ -334,8 +334,8 @@ Grouped by how I use it, not as a logo wall.
 The old README also listed GraphQL, SASS, Python and C++. GraphQL and SASS
 appear in no current repo and Python has no evidence, so they stay out. C++
 shows up only in the 2019–2023 roles, where the experience section already
-names it. Zustand stays on the owner's word (2026-12-06): the new product
-used it before moving to Redux Toolkit.
+names it. Zustand is listed on the owner's word (2026-12-06): it is used in
+the new product.
 
 ---
 
