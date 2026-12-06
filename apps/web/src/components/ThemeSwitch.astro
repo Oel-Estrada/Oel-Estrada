@@ -1,0 +1,95 @@
+---
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+
+interface Props {
+    lang: Language;
+}
+
+const t = useTranslations(Astro.props.lang, 'common');
+const labels = {
+    auto: t('theme.auto'),
+    light: t('theme.light'),
+    dark: t('theme.dark'),
+};
+const switchLabel = t('theme.switch');
+---
+
+<theme-switch data-labels={JSON.stringify(labels)} data-switch={switchLabel}>
+    <button
+        type="button"
+        class="switch"
+        aria-label={switchLabel.replace('{current}', labels.auto)}
+    >
+        {labels.auto}
+    </button>
+</theme-switch>
+
+<script>
+    type Mode = 'auto' | 'light' | 'dark';
+    const ORDER: Mode[] = ['auto', 'light', 'dark'];
+
+    class ThemeSwitch extends HTMLElement {
+        connectedCallback() {
+            const button = this.querySelector('button');
+            if (!button) return;
+            const labels = JSON.parse(this.dataset['labels'] ?? '{}') as Record<
+                Mode,
+                string
+            >;
+            const template = this.dataset['switch'] ?? '{current}';
+
+            const render = (mode: Mode) => {
+                button.textContent = labels[mode];
+                button.setAttribute(
+                    'aria-label',
+                    template.replace('{current}', labels[mode]),
+                );
+            };
+
+            const current = (): Mode => {
+                const stored = localStorage.getItem('theme');
+                return stored === 'light' || stored === 'dark'
+                    ? stored
+                    : 'auto';
+            };
+
+            render(current());
+
+            button.addEventListener('click', () => {
+                const next =
+                    ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length] ??
+                    'auto';
+                if (next === 'auto') {
+                    localStorage.removeItem('theme');
+                    delete document.documentElement.dataset['theme'];
+                } else {
+                    localStorage.setItem('theme', next);
+                    document.documentElement.dataset['theme'] = next;
+                }
+                render(next);
+            });
+        }
+    }
+
+    customElements.define('theme-switch', ThemeSwitch);
+</script>
+
+<style>
+    .switch {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--pen);
+        font: 600 var(--text-sm) / 1.4 var(--mono);
+        text-decoration: underline;
+        text-decoration-thickness: var(--hair);
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+    }
+
+    .switch:hover {
+        text-decoration-thickness: 2px;
+    }
+</style>

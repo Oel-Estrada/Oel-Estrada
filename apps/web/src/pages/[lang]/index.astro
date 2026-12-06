@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import Hero from '@/components/home/Hero.astro';
+import { type Language, SUPPORTED_LANGUAGES } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import Sheet from '@/layouts/Sheet.astro';
+
+export const getStaticPaths = (() =>
+    SUPPORTED_LANGUAGES.map((lang) => ({
+        params: { lang },
+    }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Language;
+const t = useTranslations(lang, 'home');
+---
+
+<Sheet
+    lang={lang}
+    title={t('meta.title')}
+    description={t('meta.description')}
+    profile
+>
+    <Hero lang={lang} />
+</Sheet>

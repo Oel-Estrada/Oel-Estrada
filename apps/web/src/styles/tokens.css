@@ -1,0 +1,75 @@
+/*
+ * Design tokens. The site is an engineering computation pad: green paper
+ * under a grid, ink, and one ballpoint blue. Dark mode is the same pad at
+ * night, a graphite green ground, never pure black and never glowing.
+ */
+:root {
+    /* type: the faces come from the Astro fonts API (astro.config.mjs) */
+    --serif: var(--font-serif), Georgia, serif;
+    --mono: var(--font-mono), ui-monospace, monospace;
+
+    --text-xs: 0.6875rem;
+    --text-sm: 0.75rem;
+    --text-nav: 0.8125rem;
+    --text-md: 0.9375rem;
+    --text-body: 1.0625rem;
+    --text-lead: clamp(1.125rem, 1.7vw, 1.3125rem);
+    --text-h3: 1.125rem;
+    --text-h2: clamp(1.875rem, 3.4vw, 2.75rem);
+    --text-h1: clamp(2.75rem, 6.6vw, 5.75rem);
+
+    /* space: the grid cell is the unit */
+    --cell: 20px;
+    --margin: 168px;
+    --sheet-max: 1180px;
+
+    --rule: 1.5px;
+    --hair: 1px;
+
+    color-scheme: light;
+    --paper: #edf1e8;
+    --paper-raised: #edf1e8;
+    --grid-minor: #d9e3d4;
+    --grid-major: #c3d3bd;
+    --ink: #1d2622;
+    --ink-soft: #4a5751;
+    --pen: #2236b8;
+    --pen-wash: rgb(34 54 184 / 0.1);
+    --on-ink: #edf1e8;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        color-scheme: dark;
+        --paper: #151b18;
+        --paper-raised: #19201c;
+        --grid-minor: #1c2420;
+        --grid-major: #243029;
+        --ink: #e2e9df;
+        --ink-soft: #a5b2aa;
+        --pen: #9aabff;
+        --pen-wash: rgb(154 171 255 / 0.14);
+        --on-ink: #151b18;
+    }
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #151b18;
+    --paper-raised: #19201c;
+    --grid-minor: #1c2420;
+    --grid-major: #243029;
+    --ink: #e2e9df;
+    --ink-soft: #a5b2aa;
+    --pen: #9aabff;
+    --pen-wash: rgb(154 171 255 / 0.14);
+    --on-ink: #151b18;
+}
+
+@media (max-width: 860px) {
+    :root {
+        --cell: 16px;
+        --margin: 0px;
+        --text-body: 1rem;
+    }
+}
