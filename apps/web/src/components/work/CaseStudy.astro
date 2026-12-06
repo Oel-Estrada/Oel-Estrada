@@ -44,7 +44,7 @@ const rows = Object.entries(item.metrics).map(([id, row]) => ({
     <div class="row">
         <div class="sec-no">
             <b>§{n}</b>
-            {common('nav.work')}
+            <span class="sec-label">{common('nav.work')}</span>
         </div>
         <div>
             <Heading id={headingId} class:list={['title', Heading]}>

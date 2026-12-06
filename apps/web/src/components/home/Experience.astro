@@ -53,7 +53,7 @@ const prs = t('experience.prs', {
     <div class="row">
         <div class="sec-no">
             <b>§{number}</b>
-            {common('nav.experience')}
+            <span class="sec-label">{common('nav.experience')}</span>
         </div>
         <h2 id="experience-h">{t('experience.heading')}</h2>
     </div>
@@ -176,7 +176,8 @@ const prs = t('experience.prs', {
         padding-top: 10px;
         border-top: var(--hair) dashed var(--grid-major);
         color: var(--ink-soft);
-        font: 400 var(--text-sm) / 1.6 var(--mono);
+        font-size: var(--text-md);
+        line-height: 1.55;
         font-variant-numeric: tabular-nums;
     }
 

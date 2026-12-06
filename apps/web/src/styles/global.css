@@ -9,7 +9,7 @@
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scrollbar-color: var(--grid-major) var(--paper);
+    scrollbar-color: var(--ink-soft) var(--paper);
     scroll-padding-top: calc(var(--cell) * 2);
 }
 
@@ -175,6 +175,28 @@ h3 {
     .sec-no b {
         display: inline;
         margin-right: 8px;
+    }
+
+    /*
+     * Heading rows keep a narrow margin with the number beside the heading;
+     * stacked above it, the number would read as a label over the title.
+     */
+    .row:has(> .sec-no),
+    .row.hero {
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+    }
+
+    .row:has(> .sec-no) > .sec-no {
+        padding: 0.45em 0 0;
+    }
+
+    .sec-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .section {
