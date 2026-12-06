@@ -1,0 +1,28 @@
+{
+    "actions": {
+        "work": "Leer los casos de estudio"
+    },
+    "facts": {
+        "lead": {
+            "label": "Mayo de 2026",
+            "text": "Lidero el frontend en Lexa Education Group"
+        },
+        "place": {
+            "label": "UTC+3",
+            "text": "Kaluga, Rusia, en remoto para equipos de EE. UU."
+        },
+        "years": {
+            "label": {
+                "one": "{years} año",
+                "other": "{years} años"
+            },
+            "text": "Construyendo para la web, desde 2019"
+        }
+    },
+    "headline": "Tech lead de frontend. Full stack por diseño.",
+    "lead": "Lidero el equipo de frontend en Lexawise, donde definí la arquitectura de nuestro próximo producto y llevé un sitio con Core Web Vitals en rojo a aprobarlos. Ahora sumo el backend: Java y Spring Boot, empezando por la API de este sitio.",
+    "meta": {
+        "description": "Tech lead de frontend en Lexawise. React, Next.js y TypeScript en el frontend; Java y Spring Boot en el backend. Casos de estudio con las decisiones y sus compromisos.",
+        "title": "Oel Estrada · Tech Lead de Frontend e ingeniero full stack"
+    }
+}

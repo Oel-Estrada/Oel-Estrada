@@ -1,0 +1,40 @@
+{
+    "cv": {
+        "download": "Download CV",
+        "fallback": "PDF, available in Spanish only",
+        "format": "PDF"
+    },
+    "footer": {
+        "built": "Built with Astro and Spring Boot.",
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "location": "Kaluga, Russia · Remote, UTC+3",
+        "source": "Source on GitHub"
+    },
+    "name": "Oel Estrada Campos",
+    "nav": {
+        "about": "About",
+        "contact": "Contact",
+        "experience": "Experience",
+        "label": "Main",
+        "language": "Language",
+        "skip": "Skip to content",
+        "stack": "Stack",
+        "work": "Case studies"
+    },
+    "role": "Tech Lead, Frontend Engineering, Lexawise",
+    "theme": {
+        "auto": "Auto",
+        "dark": "Dark",
+        "label": "Theme",
+        "light": "Light",
+        "switch": "Change theme, now {current}"
+    },
+    "titleblock": {
+        "location": "Location",
+        "locationValue": "Kaluga, Russia (Калуга), remote",
+        "name": "Name",
+        "role": "Role",
+        "updated": "Updated"
+    }
+}

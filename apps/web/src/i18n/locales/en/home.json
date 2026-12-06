@@ -1,0 +1,28 @@
+{
+    "actions": {
+        "work": "Read the case studies"
+    },
+    "facts": {
+        "lead": {
+            "label": "May 2026",
+            "text": "Leading frontend at Lexa Education Group"
+        },
+        "place": {
+            "label": "UTC+3",
+            "text": "Kaluga, Russia, remote for US teams"
+        },
+        "years": {
+            "label": {
+                "one": "{years} year",
+                "other": "{years} years"
+            },
+            "text": "Building for the web, since 2019"
+        }
+    },
+    "headline": "Frontend tech lead. Full-stack by design.",
+    "lead": "I lead the frontend team at Lexawise, where I set the architecture for our next product and took a failing site to passing Core Web Vitals. Now I'm adding the backend: Java and Spring Boot, starting with this site's API.",
+    "meta": {
+        "description": "Tech lead for frontend engineering at Lexawise. React, Next.js and TypeScript on the front, Java and Spring Boot on the back. Case studies with the decisions and the trade-offs.",
+        "title": "Oel Estrada · Frontend Tech Lead & Full-Stack Engineer"
+    }
+}
