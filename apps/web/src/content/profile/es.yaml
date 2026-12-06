@@ -4,6 +4,10 @@ about:
   - 'Estoy ampliando mi trabajo hacia el backend. Estudio Java 17 y Spring Boot 3.5 y los aplico sobre la marcha: he hecho mis primeras contribuciones al backend de Lexa, y la API de contacto de este sitio es la primera pieza pública.'
   - Me formé como Técnico Medio en Informática (IPI Raúl Cepero Bonilla, La Habana, 2011–2014) y después estudié Ingeniería Informática en la CUJAE desde 2017. Lo dejé en tercer año, durante la pandemia.
 
+learning:
+  text: 'Sigo formándome en Platzi desde 2024: TypeScript, React, Java, PostgreSQL y desarrollo con IA'
+  link: perfil
+
 employers:
   lexa:
     name: Lexa Education Group (Lexawise)

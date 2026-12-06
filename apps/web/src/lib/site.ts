@@ -26,6 +26,7 @@ export const CONTACT = {
     telegram: 'Oel_Estrada',
     linkedin: 'oel-estrada',
     github: 'Oel-Estrada',
+    platzi: 'oelestradacampos',
 } as const;
 
 export const LINKS = {
@@ -36,4 +37,5 @@ export const LINKS = {
     linkedin: `https://www.linkedin.com/in/${CONTACT.linkedin}/`,
     github: `https://github.com/${CONTACT.github}`,
     source: `https://github.com/${CONTACT.github}/${CONTACT.github}`,
+    platzi: `https://platzi.com/p/${CONTACT.platzi}/`,
 } as const;

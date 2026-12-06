@@ -4,6 +4,10 @@ about:
   - "I'm extending my work toward the backend. I'm studying Java 17 and Spring Boot 3.5 and applying them as I go: I've made my first contributions to Lexa's backend, and this site's contact API is the first public piece."
   - I trained as a computing technician (Técnico Medio en Informática, IPI Raúl Cepero Bonilla, Havana, 2011–2014), then studied Computer Engineering at CUJAE from 2017. I left in the third year, during the pandemic.
 
+learning:
+  text: "I've been studying on Platzi since 2024: TypeScript, React, Java, PostgreSQL and AI-assisted development"
+  link: profile
+
 employers:
   lexa:
     name: Lexa Education Group (Lexawise)

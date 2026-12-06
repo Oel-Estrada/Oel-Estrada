@@ -2,6 +2,7 @@
 import type { Language } from '@/i18n/shared.ts';
 import { useTranslations } from '@/i18n/t.ts';
 import { getProfile } from '@/lib/experience.ts';
+import { LINKS } from '@/lib/site.ts';
 
 interface Props {
     lang: Language;
@@ -11,7 +12,7 @@ interface Props {
 const { lang, number } = Astro.props;
 const t = useTranslations(lang, 'home');
 const common = useTranslations(lang, 'common');
-const { about } = await getProfile(lang);
+const { about, learning } = await getProfile(lang);
 ---
 
 <section id="about" class="section" aria-labelledby="about-h">
@@ -26,6 +27,10 @@ const { about } = await getProfile(lang);
                 {about.map((paragraph) => (
                     <p>{paragraph}</p>
                 ))}
+                <p>
+                    {learning.text} (<a href={LINKS.platzi}>{learning.link}</a>
+                    ).
+                </p>
             </div>
         </div>
     </div>

@@ -186,6 +186,15 @@ const site = SITE_URL.replace('https://', '');
             <h2>Formación</h2>
             <div>
                 <p>{profile.about.at(-1)}</p>
+                <p>
+                    {profile.learning.text} (
+                    <a href={LINKS.platzi}>
+                        {LINKS.platzi
+                            .replace('https://', '')
+                            .replace(/\/$/, '')}
+                    </a>
+                    ).
+                </p>
             </div>
         </section>
     </body>

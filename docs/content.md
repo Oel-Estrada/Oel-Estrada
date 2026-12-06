@@ -118,6 +118,17 @@ was not completed, so the site never says "degree" or "bachelor's". The
 old README's "Bachelor's Degree in Computer Engineering" is wrong and goes
 away with it.
 
+> I've been studying on Platzi since 2024: TypeScript, React, Java,
+> PostgreSQL and AI-assisted development ([profile](https://platzi.com/p/oelestradacampos/)).
+
+Continuing education, approved by the owner on 2026-12-06. Placed after the
+education paragraph and in the CV, never in the title block or contact.
+The topics come from the owner's course list (first course November 2024;
+TypeScript path December 2026; React path August 2025; Java SE object
+orientation, functional programming and persistence plus PostgreSQL in
+March 2025; Claude AI and AI-assisted testing courses in 2026). No course or
+path counts: they change, and the CV PDF would freeze them.
+
 ---
 
 ## 5. Experience (timeline)
