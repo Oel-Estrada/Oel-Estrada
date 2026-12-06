@@ -37,3 +37,6 @@ dist-ssr
 
 # Lab screenshots (regenerated with impeccable shot)
 docs/lab/shots/
+
+# CV print build (pnpm cv)
+.cv-build/

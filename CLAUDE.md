@@ -71,6 +71,10 @@ pnpm i18n:sync      # interactive sync from the reference language
   `OG_TEMPLATES=1 pnpm dev`, capture `/og/{lang}/` at 1200×630 for each
   language, copy the captures over the PNGs and keep their embedded origin
   note.
+- The CV (`apps/web/public/cv/oel-estrada-cv-es.pdf`, Spanish only) is
+  printed from `src/pages/cv/[lang].astro` with `pnpm cv` (needs Chrome).
+  It reads the same Spanish content as the site; reprint it after changing
+  experience, stack or contact data. It never states a count of years.
 
 ## Conventions
 

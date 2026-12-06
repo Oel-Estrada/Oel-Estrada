@@ -21,7 +21,8 @@
         "i18n:sort": "pnpm run i18n sort",
         "i18n:sync": "pnpm run i18n sync",
         "i18n:extract": "pnpm run i18n extract",
-        "prepare": "husky"
+        "prepare": "husky",
+        "cv": "pnpm --filter web cv"
     },
     "lint-staged": {
         "*.{ts,tsx,js,mjs,astro}": [
