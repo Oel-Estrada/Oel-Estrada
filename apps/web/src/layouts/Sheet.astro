@@ -34,10 +34,11 @@ const {
 const t = useTranslations(lang, 'common');
 const home = getRelativeLocaleUrl(lang, '');
 
+// Same order as the home page: the proof comes first.
 const nav = [
-    { href: `${home}#about`, label: t('nav.about') },
-    { href: `${home}#experience`, label: t('nav.experience') },
     { href: `${home}#work`, label: t('nav.work') },
+    { href: `${home}#experience`, label: t('nav.experience') },
+    { href: `${home}#about`, label: t('nav.about') },
     { href: `${home}#stack`, label: t('nav.stack') },
     { href: `${home}#contact`, label: t('nav.contact') },
 ];

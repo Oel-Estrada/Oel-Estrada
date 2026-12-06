@@ -1,0 +1,38 @@
+---
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { getProfile } from '@/lib/experience.ts';
+
+interface Props {
+    lang: Language;
+    number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+const { about } = await getProfile(lang);
+---
+
+<section id="about" class="section" aria-labelledby="about-h">
+    <div class="row">
+        <div class="sec-no">
+            <b>§{number}</b>
+            {common('nav.about')}
+        </div>
+        <div>
+            <h2 id="about-h">{t('about.heading')}</h2>
+            <div class="prose body">
+                {about.map((paragraph) => (
+                    <p>{paragraph}</p>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .body {
+        margin-top: calc(var(--cell) * 1.5);
+    }
+</style>

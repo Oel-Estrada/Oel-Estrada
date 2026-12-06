@@ -1,0 +1,67 @@
+---
+/* The stack as a written list grouped by use, not a wall of logos. */
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { getProfile } from '@/lib/experience.ts';
+
+interface Props {
+    lang: Language;
+    number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+const { stack } = await getProfile(lang);
+---
+
+<section id="stack" class="section" aria-labelledby="stack-h">
+    <div class="row">
+        <div class="sec-no">
+            <b>§{number}</b>
+            {common('nav.stack')}
+        </div>
+        <h2 id="stack-h">{t('stack.heading')}</h2>
+    </div>
+
+    <dl class="groups">
+        {stack.map((group) => (
+            <div class="row">
+                <dt>{group.label}</dt>
+                <dd>{group.items}</dd>
+            </div>
+        ))}
+    </dl>
+</section>
+
+<style>
+    .groups {
+        margin: calc(var(--cell) * 2) 0 0;
+    }
+
+    .groups > div {
+        padding: 10px 0;
+        border-top: var(--hair) solid var(--ink);
+    }
+
+    .groups > div:last-child {
+        border-bottom: var(--hair) solid var(--ink);
+    }
+
+    dt {
+        padding: 0.3em 28px 0 0;
+        color: var(--ink-soft);
+        font: 400 var(--text-sm) / 1.5 var(--mono);
+    }
+
+    dd {
+        max-width: 66ch;
+        margin: 0;
+    }
+
+    @media (max-width: 860px) {
+        dt {
+            padding: 0 0 2px;
+        }
+    }
+</style>

@@ -1,6 +1,27 @@
 {
+    "about": {
+        "heading": "De La Habana a liderar un equipo de frontend"
+    },
     "actions": {
         "work": "Leer los casos de estudio"
+    },
+    "contact": {
+        "action": "Escribir un correo",
+        "channels": {
+            "email": "Correo",
+            "github": "GitHub",
+            "linkedin": "LinkedIn",
+            "phone": "Teléfono",
+            "telegram": "Telegram",
+            "whatsapp": "WhatsApp"
+        },
+        "heading": "Escríbeme",
+        "lead": "¿Preguntas sobre mi trabajo, un proyecto o algo de este sitio? Escríbeme y te respondo en dos días laborables."
+    },
+    "experience": {
+        "heading": "Dónde he trabajado desde 2019",
+        "now": "hoy",
+        "prs": "Desde que la empresa pasó a GitHub en {since}: {authored} pull requests propios mezclados y {reviewed} revisados. Contados el {counted}."
     },
     "facts": {
         "lead": {
@@ -24,5 +45,8 @@
     "meta": {
         "description": "Tech lead de frontend en Lexawise. React, Next.js y TypeScript en el frontend; Java y Spring Boot en el backend. Casos de estudio con las decisiones y sus compromisos.",
         "title": "Oel Estrada · Tech Lead de Frontend e ingeniero full stack"
+    },
+    "stack": {
+        "heading": "Las herramientas, agrupadas por cómo las uso"
     }
 }

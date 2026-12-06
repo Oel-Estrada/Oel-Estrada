@@ -1,6 +1,27 @@
 {
+    "about": {
+        "heading": "From Havana to leading a frontend team"
+    },
     "actions": {
         "work": "Read the case studies"
+    },
+    "contact": {
+        "action": "Write an email",
+        "channels": {
+            "email": "Email",
+            "github": "GitHub",
+            "linkedin": "LinkedIn",
+            "phone": "Phone",
+            "telegram": "Telegram",
+            "whatsapp": "WhatsApp"
+        },
+        "heading": "Get in touch",
+        "lead": "Questions about my work, a project, or something on this site? Write to me and I'll reply within two working days."
+    },
+    "experience": {
+        "heading": "Where I have worked since 2019",
+        "now": "now",
+        "prs": "Since the company moved to GitHub in {since}: {authored} merged pull requests authored and {reviewed} reviewed. Counted on {counted}."
     },
     "facts": {
         "lead": {
@@ -24,5 +45,8 @@
     "meta": {
         "description": "Tech lead for frontend engineering at Lexawise. React, Next.js and TypeScript on the front, Java and Spring Boot on the back. Case studies with the decisions and the trade-offs.",
         "title": "Oel Estrada · Frontend Tech Lead & Full-Stack Engineer"
+    },
+    "stack": {
+        "heading": "The tools, grouped by how I use them"
     }
 }

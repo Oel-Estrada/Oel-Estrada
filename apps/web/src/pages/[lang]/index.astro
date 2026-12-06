@@ -1,10 +1,17 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
+import About from '@/components/home/About.astro';
+import Contact from '@/components/home/Contact.astro';
+import Experience from '@/components/home/Experience.astro';
 import Hero from '@/components/home/Hero.astro';
+import Stack from '@/components/home/Stack.astro';
+import CaseIndex from '@/components/work/CaseIndex.astro';
+import CaseStudy from '@/components/work/CaseStudy.astro';
 import { type Language, SUPPORTED_LANGUAGES } from '@/i18n/shared.ts';
 import { useTranslations } from '@/i18n/t.ts';
 import Sheet from '@/layouts/Sheet.astro';
+import { FEATURED, getCases } from '@/lib/work.ts';
 
 export const getStaticPaths = (() =>
     SUPPORTED_LANGUAGES.map((lang) => ({
@@ -13,6 +20,12 @@ export const getStaticPaths = (() =>
 
 const lang = Astro.params.lang as Language;
 const t = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+
+const cases = await getCases(lang);
+const featured = cases.find((item) => item.slug === FEATURED);
+if (!featured) throw new Error(`Featured case ${FEATURED} is missing`);
+const others = cases.filter((item) => item !== featured);
 ---
 
 <Sheet
@@ -22,4 +35,14 @@ const t = useTranslations(lang, 'home');
     profile
 >
     <Hero lang={lang} />
+
+    <section id="work" class="section" aria-label={common('nav.work')}>
+        <CaseStudy lang={lang} item={featured} level="h2" />
+        <CaseIndex lang={lang} items={others} />
+    </section>
+
+    <Experience lang={lang} number={2} />
+    <About lang={lang} number={3} />
+    <Stack lang={lang} number={4} />
+    <Contact lang={lang} number={5} />
 </Sheet>
