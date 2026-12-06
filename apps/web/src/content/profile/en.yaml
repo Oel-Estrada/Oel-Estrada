@@ -1,0 +1,76 @@
+about:
+  - I started in Havana in 2019, building web catalogs and small Android apps in C++, then built websites, PHP plugins and tools, and maintained Laravel and CodeIgniter systems for a UK company. Since April 2023 I've worked on Lexawise, an e-learning platform for real-estate exam prep, first as a frontend engineer and, since May 2026, as the tech lead of the frontend team.
+  - 'Day to day that means architecture and stack decisions, code review, mentoring, and the unglamorous work that keeps a team fast: CI pipelines that only run when they should, a build tool migration, and AI skills and agents for Claude, Codex and Copilot that support TDD and other engineering practices.'
+  - "I'm extending my work toward the backend. I'm studying Java 17 and Spring Boot 3.5 and applying them as I go: I've made my first contributions to Lexa's backend, and this site's contact API is the first public piece."
+  - I trained as a computing technician (Técnico Medio en Informática, IPI Raúl Cepero Bonilla, Havana, 2011–2014), then studied Computer Engineering at CUJAE from 2017. I left in the third year, during the pandemic.
+
+learning:
+  text: "I've been studying on Platzi since 2024: TypeScript, React, Java, PostgreSQL and AI-assisted development"
+  link: profile
+
+employers:
+  lexa:
+    name: Lexa Education Group (Lexawise)
+    place: Remote, US
+  freelance:
+    name: Self-employed
+    place: Remote
+  social-media-latino:
+    name: Social Media Latino Ltd
+    place: Remote, England
+  la-casita-verde:
+    name: La Casita Verde
+    place: Havana, Cuba
+
+roles:
+  lexa-lead:
+    title: Tech Lead, Frontend Engineering
+    bullets:
+      - 'Lead the frontend team: code review, mentoring, and coordination with product, design and marketing.'
+      - Defined the architecture and stack for the company's new product, a public site plus a back office, chosen to fit the business model.
+      - Built AI skills and agents for Claude, Codex and GitHub Copilot that bring TDD and other engineering practices into the team's daily work.
+      - Took the site's Core Web Vitals from failing to passing on every metric.
+      - Set up and tuned the GitHub CI/CD pipelines so checks guard quality without running when nothing relevant changed.
+      - Build features with Next.js, TypeScript and Tailwind CSS.
+  lexa-frontend:
+    title: Frontend Engineer
+    bullets:
+      - Built the Lexawise e-learning platform with React, Redux and Styled Components.
+      - 'Took part in the migration from Create React App to Vite: prerendering for the glossary and blog, recovery from failed chunk preloads, and the later upgrade to Vite 7.'
+      - Integrated ChatGPT into the platform.
+      - 'Worked with marketing on SEO: user flow, sales and bounce rate.'
+      - Designed interfaces and interactive prototypes in Figma; implemented animations; refactored for semantics and accessibility.
+  freelance:
+    title: Freelance Developer
+    bullets:
+      - 'Built custom web apps for clients: landing pages, digital catalogs and PHP plugins.'
+      - Integrated external APIs into existing applications.
+      - Built Android apps in C++ with Embarcadero.
+  social-media-latino:
+    title: Web Developer
+    bullets:
+      - Built interactive websites, landing pages and internal tools.
+      - Wrote PHP plugins and scripts for internal features; integrated APIs and maintained Laravel and CodeIgniter systems.
+  la-casita-verde:
+    title: Web Developer
+    bullets:
+      - Built web applications and audiovisual digital catalogs for the web.
+      - Built Android apps in C++ with Embarcadero.
+
+stack:
+  - label: Current role
+    items: TypeScript, Next.js, Tailwind CSS.
+  - label: Lexawise platform (2023–2026)
+    items: React, Redux, Styled Components, Vite.
+  - label: State
+    items: Redux and Redux Toolkit, Zustand.
+  - label: Backend
+    items: Java 17 and Spring Boot 3.5 (studying and applying); PHP with Laravel and CodeIgniter (2020–2023).
+  - label: Testing
+    items: Jest and Vitest with React Testing Library; Mock Service Worker for API mocks.
+  - label: Quality and delivery
+    items: GitHub Actions, code review, TDD, Core Web Vitals and Lighthouse, accessibility and semantic HTML, SEO.
+  - label: AI in the workflow
+    items: Skills and agents for Claude, Codex and GitHub Copilot; ChatGPT integrated into the Lexawise platform.
+  - label: Design
+    items: Figma.

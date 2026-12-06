@@ -1,0 +1,394 @@
+---
+/*
+ * Print template for the CV PDF. It only builds with CV_TEMPLATE=1, so the
+ * site never ships it as a page; `pnpm cv` prints it to
+ * public/cv/oel-estrada-cv-es.pdf. The CV is Spanish only and reads from
+ * the same content as the site, so the two cannot disagree.
+ *
+ * A PDF is frozen at print time: it says "desde 2019", never a count of
+ * years that would go stale.
+ */
+import '@/styles/global.css';
+
+import type { GetStaticPaths } from 'astro';
+import { Font } from 'astro:assets';
+
+import { type Language, SITE_URL } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { EMPLOYERS, getProfile, PR_STATS } from '@/lib/experience.ts';
+import {
+    formatDay,
+    formatMonth,
+    formatNumber,
+    type Month,
+} from '@/lib/format.ts';
+import { CONTACT, LINKS } from '@/lib/site.ts';
+import { getCases } from '@/lib/work.ts';
+
+export const getStaticPaths = (() =>
+    import.meta.env['CV_TEMPLATE'] === '1'
+        ? [{ params: { lang: 'es' } }]
+        : []) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Language;
+const home = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+const profile = await getProfile(lang);
+const cases = await getCases(lang);
+
+const range = (start: Month, end: Month | null) =>
+    `${formatMonth(lang, start)} – ${end ? formatMonth(lang, end) : home('experience.now')}`;
+
+const prs = home('experience.prs', {
+    since: formatMonth(lang, PR_STATS.since),
+    authored: formatNumber(lang, PR_STATS.authored),
+    reviewed: formatNumber(lang, PR_STATS.reviewed),
+    counted: formatDay(lang, PR_STATS.counted),
+});
+
+const site = SITE_URL.replace('https://', '');
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex" />
+        <title>Oel Estrada Campos · CV</title>
+        <Font cssVariable="--font-serif" />
+        <Font cssVariable="--font-mono" />
+    </head>
+    <body>
+        <header class="titleblock">
+            <div class="who">
+                <h1>{common('name')}</h1>
+                <p class="headline">{common('role')}</p>
+            </div>
+            <dl class="contact">
+                <div>
+                    <dt>Correo</dt>
+                    <dd>
+                        <a href={LINKS.email}>{CONTACT.email}</a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Teléfono / WhatsApp</dt>
+                    <dd>
+                        <a href={LINKS.phone}>{CONTACT.phoneDisplay}</a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Telegram</dt>
+                    <dd>
+                        <a href={LINKS.telegram}>@{CONTACT.telegram}</a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>LinkedIn</dt>
+                    <dd>
+                        <a href={LINKS.linkedin}>
+                            linkedin.com/in/{CONTACT.linkedin}
+                        </a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>GitHub</dt>
+                    <dd>
+                        <a href={LINKS.github}>github.com/{CONTACT.github}</a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Web</dt>
+                    <dd>
+                        <a href={`${SITE_URL}/${lang}/`}>{site}</a>
+                    </dd>
+                </div>
+                <div>
+                    <dt>{common('titleblock.location')}</dt>
+                    <dd>{common('footer.location')}</dd>
+                </div>
+            </dl>
+        </header>
+
+        <section class="block">
+            <h2>Perfil</h2>
+            <div>
+                <p>{home('lead')}</p>
+                <p class="soft">{home('facts.years.text')}.</p>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2>{common('nav.experience')}</h2>
+            <div>
+                {EMPLOYERS.map((employer) => {
+                    const text = profile.employers[employer.id];
+                    return (
+                        <article class="employer">
+                            <p class="org">
+                                {text?.name}, {text?.place}
+                            </p>
+                            {employer.roles.map((role) => (
+                                <div class="role">
+                                    <h3>
+                                        {profile.roles[role.id]?.title}
+                                        <span class="when">
+                                            {range(role.start, role.end)}
+                                        </span>
+                                    </h3>
+                                    <ul>
+                                        {profile.roles[role.id]?.bullets.map(
+                                            (bullet) => (
+                                                <li>{bullet}</li>
+                                            ),
+                                        )}
+                                    </ul>
+                                </div>
+                            ))}
+                            {employer.id === PR_STATS.employer && (
+                                <p class="stats">{prs}</p>
+                            )}
+                        </article>
+                    );
+                })}
+            </div>
+        </section>
+
+        <section class="block">
+            <h2>{common('nav.work')}</h2>
+            <div>
+                <ul class="cases">
+                    {cases.map(({ slug, entry }) => (
+                        <li>
+                            <a href={`${SITE_URL}/${lang}/work/${slug}/`}>
+                                {entry.data.title}
+                            </a>
+                            <span>{entry.data.summary}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2>{common('nav.stack')}</h2>
+            <dl class="stack">
+                {profile.stack.map((group) => (
+                    <div>
+                        <dt>{group.label}</dt>
+                        <dd>{group.items}</dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
+
+        <section class="block">
+            <h2>Formación</h2>
+            <div>
+                <p>{profile.about.at(-1)}</p>
+                <p>
+                    {profile.learning.text} (
+                    <a href={LINKS.platzi}>
+                        {LINKS.platzi
+                            .replace('https://', '')
+                            .replace(/\/$/, '')}
+                    </a>
+                    ).
+                </p>
+            </div>
+        </section>
+    </body>
+</html>
+
+<style>
+    @page {
+        size: A4;
+        margin: 14mm 14mm 14mm;
+    }
+
+    html {
+        background: #fff;
+    }
+
+    body {
+        min-height: 0;
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-size: 9.6pt;
+        line-height: 1.45;
+    }
+
+    a {
+        color: var(--pen);
+        text-decoration: none;
+    }
+
+    .titleblock {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        border: 1.5px solid var(--ink);
+    }
+
+    .who {
+        padding: 10px 12px;
+        border-right: 1px solid var(--ink);
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 21pt;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+    }
+
+    .headline {
+        margin: 6px 0 0;
+        font: 600 8.4pt / 1.4 var(--mono);
+    }
+
+    .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: 0;
+        font: 400 7.6pt / 1.35 var(--mono);
+    }
+
+    .contact > div {
+        padding: 4px 10px;
+        border-bottom: 1px solid var(--ink);
+    }
+
+    .contact > div:nth-child(odd) {
+        border-right: 1px solid var(--ink);
+    }
+
+    .contact > div:last-child {
+        grid-column: 1 / -1;
+        border-right: 0;
+        border-bottom: 0;
+    }
+
+    dt {
+        color: var(--ink-soft);
+        font-size: 6.8pt;
+    }
+
+    dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .block {
+        display: grid;
+        grid-template-columns: 30mm minmax(0, 1fr);
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1.5px solid var(--ink);
+    }
+
+    h2 {
+        max-width: none;
+        margin: 0;
+        color: var(--pen);
+        font: 600 8pt / 1.5 var(--mono);
+        letter-spacing: 0;
+    }
+
+    p {
+        margin: 0 0 4px;
+    }
+
+    .soft,
+    .when,
+    .stats,
+    .org {
+        color: var(--ink-soft);
+    }
+
+    .employer {
+        break-inside: avoid;
+    }
+
+    .employer + .employer {
+        margin-top: 9px;
+        padding-top: 7px;
+        border-top: 1px dashed var(--grid-major);
+    }
+
+    .org {
+        margin: 0 0 3px;
+    }
+
+    .role + .role {
+        margin-top: 6px;
+    }
+
+    h3 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 10px;
+        justify-content: space-between;
+        margin: 0;
+        font-size: 10pt;
+        font-weight: 600;
+    }
+
+    .when {
+        font: 400 7.6pt / 1.9 var(--mono);
+        font-variant-numeric: tabular-nums;
+    }
+
+    ul {
+        margin: 3px 0 0;
+        padding-left: 1.05em;
+    }
+
+    li + li {
+        margin-top: 1px;
+    }
+
+    li::marker {
+        color: var(--pen);
+    }
+
+    .stats {
+        margin: 5px 0 0;
+        font: 400 7.4pt / 1.5 var(--mono);
+    }
+
+    .cases {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .cases li + li {
+        margin-top: 4px;
+    }
+
+    .cases a {
+        display: block;
+        font-weight: 600;
+    }
+
+    .stack {
+        margin: 0;
+    }
+
+    .stack > div {
+        display: grid;
+        grid-template-columns: 34mm minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .stack > div + div {
+        margin-top: 2px;
+    }
+
+    .stack dt {
+        padding-top: 1px;
+        font: 400 7.4pt / 1.6 var(--mono);
+    }
+</style>

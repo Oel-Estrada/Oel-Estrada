@@ -1,0 +1,22 @@
+{
+    "name": "web",
+    "private": true,
+    "version": "3.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "astro dev",
+        "build": "astro check && astro build",
+        "preview": "astro preview",
+        "check": "astro check",
+        "astro": "astro",
+        "cv": "node scripts/cv.mjs"
+    },
+    "dependencies": {
+        "@astrojs/sitemap": "^3.7.7",
+        "astro": "^7.4.14"
+    },
+    "devDependencies": {
+        "@astrojs/check": "^0.9.12",
+        "typescript": "~6.0.3"
+    }
+}

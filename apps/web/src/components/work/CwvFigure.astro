@@ -1,0 +1,245 @@
+---
+/*
+ * Fig. n.1 of the Core Web Vitals case: the request path before the fix,
+ * drawn in pen on the pad. Two drawings, wide and narrow, because the wide
+ * one would shrink below legible size on a phone. Colours and faces come
+ * from the tokens, so the figure follows the theme.
+ */
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { formatMeasure } from '@/lib/format.ts';
+
+interface Props {
+    lang: Language;
+    number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang, 'work');
+
+const ttfb = formatMeasure(lang, { value: 12, unit: 's' });
+const tbt = formatMeasure(lang, { value: 1750, unit: 'ms' });
+const lcp = formatMeasure(lang, { value: 9.7, unit: 's', digits: 1 });
+const id = `fig-${number}-1`;
+---
+
+<figure class="figure">
+    <svg
+        class="wide"
+        viewBox="0 0 760 300"
+        role="img"
+        aria-labelledby={`${id}-t ${id}-d`}
+    >
+        <title id={`${id}-t`}>{t('figure.title')}</title>
+        <desc id={`${id}-d`}>{t('figure.desc', { ttfb, tbt })}</desc>
+        <g class="ink">
+            <rect x="20" y="60" width="200" height="70"></rect>
+            <rect x="300" y="60" width="160" height="70"></rect>
+            <rect x="590" y="60" width="150" height="70"></rect>
+            <path d="M220 95 H296"></path>
+            <path d="M460 82 H586" stroke-dasharray="6 5"></path>
+            <path d="M586 108 H460"></path>
+            <path d="M290 91 l8 4 -8 4"></path>
+            <path d="M578 78 l8 4 -8 4"></path>
+            <path d="M468 104 l-8 4 8 4"></path>
+            <rect x="20" y="190" width="440" height="88"></rect>
+        </g>
+        <g class="serif">
+            <text x="34" y="92">
+                {t('figure.browser')}
+            </text>
+            <text x="314" y="92">
+                {t('figure.edge')}
+            </text>
+            <text x="604" y="92">
+                {t('figure.origin')}
+            </text>
+            <text x="34" y="220">
+                {t('figure.shipped')}
+            </text>
+        </g>
+        <g class="mono soft">
+            <text x="34" y="113">
+                {t('figure.homePage')}
+            </text>
+            <text x="314" y="113">
+                {t('figure.notCached')}
+            </text>
+        </g>
+        <g class="mono">
+            <text x="34" y="244">
+                57 × &lt;link rel="modulepreload"&gt;
+            </text>
+            <text x="34" y="264">
+                {t('figure.thirdParty')}
+            </text>
+        </g>
+        <g class="mono pen">
+            <text x="466" y="46">
+                {t('figure.miss')}
+            </text>
+            <text x="300" y="160">
+                {t('figure.ttfb', { value: ttfb })}
+            </text>
+            <text x="490" y="236">
+                {t('figure.tbt', { value: tbt })}
+            </text>
+            <text x="490" y="256">
+                {t('figure.lcp', { value: lcp })}
+            </text>
+        </g>
+        <g class="pen-line">
+            <path d="M380 146 v-14"></path>
+            <path d="M486 232 h-26"></path>
+        </g>
+    </svg>
+
+    <svg
+        class="narrow"
+        viewBox="0 0 340 430"
+        role="img"
+        aria-labelledby={`${id}-nt ${id}-d`}
+    >
+        <title id={`${id}-nt`}>{t('figure.title')}</title>
+        <g class="ink">
+            <rect x="10" y="10" width="200" height="58"></rect>
+            <rect x="10" y="118" width="200" height="58"></rect>
+            <rect x="10" y="226" width="200" height="58"></rect>
+            <path d="M110 68 v46"></path>
+            <path d="M105 106 l5 8 5 -8"></path>
+            <path d="M92 176 v46" stroke-dasharray="5 4"></path>
+            <path d="M87 214 l5 8 5 -8"></path>
+            <path d="M128 222 v-46"></path>
+            <path d="M123 184 l5 -8 5 8"></path>
+            <rect x="10" y="322" width="320" height="96"></rect>
+        </g>
+        <g class="serif">
+            <text x="22" y="36">
+                {t('figure.browser')}
+            </text>
+            <text x="22" y="144">
+                {t('figure.edge')}
+            </text>
+            <text x="22" y="252">
+                {t('figure.origin')}
+            </text>
+            <text x="22" y="348">
+                {t('figure.shipped')}
+            </text>
+        </g>
+        <g class="mono soft small">
+            <text x="22" y="56">
+                {t('figure.homePage')}
+            </text>
+            <text x="22" y="164">
+                {t('figure.notCached')}
+            </text>
+        </g>
+        <g class="mono small">
+            <text x="22" y="372">
+                57 × modulepreload
+            </text>
+            <text x="22" y="392">
+                {t('figure.thirdPartyNarrow')}
+            </text>
+        </g>
+        <g class="mono pen small">
+            <text x="220" y="144">
+                {t('figure.ttfbNarrow.first')}
+            </text>
+            <text x="220" y="160">
+                {t('figure.ttfbNarrow.second', { value: ttfb })}
+            </text>
+            <text x="140" y="203">
+                {t('figure.missNarrow.first')}
+            </text>
+            <text x="140" y="217">
+                {t('figure.missNarrow.second')}
+            </text>
+            <text x="200" y="372">
+                {t('figure.tbt', { value: tbt })}
+            </text>
+            <text x="200" y="392">
+                {t('figure.lcp', { value: lcp })}
+            </text>
+        </g>
+    </svg>
+
+    <figcaption>{t('figure.caption', { number })}</figcaption>
+</figure>
+
+<style>
+    .figure {
+        margin: calc(var(--cell) * 2) 0 0;
+        padding: 16px 18px 12px;
+        border: var(--rule) solid var(--ink);
+        background: var(--paper-raised);
+    }
+
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .narrow {
+        display: none;
+        max-width: 360px;
+    }
+
+    .ink {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.5;
+    }
+
+    .pen-line {
+        fill: none;
+        stroke: var(--pen);
+        stroke-width: 1.2;
+    }
+
+    .serif {
+        fill: var(--ink);
+        font-family: var(--serif);
+        font-size: 15px;
+    }
+
+    .mono {
+        fill: var(--ink);
+        font-family: var(--mono);
+        font-size: 12px;
+    }
+
+    .small {
+        font-size: 11px;
+    }
+
+    .soft {
+        fill: var(--ink-soft);
+    }
+
+    .pen {
+        fill: var(--pen);
+    }
+
+    figcaption {
+        margin-top: 8px;
+        color: var(--ink-soft);
+        font: 400 var(--text-sm) / 1.5 var(--mono);
+    }
+
+    @media (max-width: 860px) {
+        .figure {
+            padding: 12px;
+        }
+
+        .wide {
+            display: none;
+        }
+
+        .narrow {
+            display: block;
+        }
+    }
+</style>

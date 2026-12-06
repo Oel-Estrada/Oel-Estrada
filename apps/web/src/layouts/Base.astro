@@ -1,0 +1,73 @@
+---
+import '@/styles/global.css';
+
+import { Font } from 'astro:assets';
+
+import Seo from '@/components/Seo.astro';
+import type { Language } from '@/i18n/shared.ts';
+
+interface Props {
+    lang: Language;
+    title: string;
+    description: string;
+    /** Route without the language prefix, e.g. '' for home. */
+    path?: string;
+    index?: boolean;
+    profile?: boolean;
+}
+
+const {
+    lang,
+    title,
+    description,
+    path = '',
+    index = true,
+    profile = false,
+} = Astro.props;
+const preloadSubset = lang === 'ru' ? 'cyrillic' : 'latin';
+---
+
+<!doctype html>
+<html lang={lang}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="theme-color"
+            content="#edf1e8"
+            media="(prefers-color-scheme: light)"
+        />
+        <meta
+            name="theme-color"
+            content="#151b18"
+            media="(prefers-color-scheme: dark)"
+        />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <script is:inline>
+            (() => {
+                const stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.documentElement.dataset.theme = stored;
+                }
+            })();
+        </script>
+        <Font
+            cssVariable="--font-serif"
+            preload={[{ subset: preloadSubset, style: 'normal' }]}
+        />
+        <Font cssVariable="--font-mono" />
+        <Seo
+            lang={lang}
+            title={title}
+            description={description}
+            path={path}
+            index={index}
+            profile={profile}
+        />
+        <slot name="head" />
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>

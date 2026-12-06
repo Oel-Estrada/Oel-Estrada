@@ -1,0 +1,54 @@
+{
+    "about": {
+        "heading": "Из Гаваны к руководству фронтенд-командой"
+    },
+    "actions": {
+        "work": "Читать кейсы"
+    },
+    "contact": {
+        "action": "Написать письмо",
+        "channels": {
+            "email": "Почта",
+            "github": "GitHub",
+            "linkedin": "LinkedIn",
+            "phone": "Телефон",
+            "telegram": "Telegram",
+            "whatsapp": "WhatsApp"
+        },
+        "heading": "Связаться со мной",
+        "lead": "Вопросы о моей работе, проекте или чём-то на этом сайте? Напишите мне, и я отвечу в течение двух рабочих дней."
+    },
+    "experience": {
+        "heading": "Где я работал с 2019 года",
+        "now": "сейчас",
+        "prs": "С переезда компании на GitHub в {since}: {authored} моих влитых пул-реквестов и {reviewed} проверенных. Подсчитано {counted}."
+    },
+    "facts": {
+        "lead": {
+            "label": "Май 2026",
+            "text": "Руковожу фронтендом в Lexa Education Group"
+        },
+        "place": {
+            "label": "UTC+3",
+            "text": "Калуга, Россия, удалённо для команд из США"
+        },
+        "years": {
+            "label": {
+                "few": "{years} года",
+                "many": "{years} лет",
+                "one": "{years} год",
+                "other": "{years} года"
+            },
+            "text": "Делаю веб с 2019 года"
+        }
+    },
+    "headline": "Техлид фронтенда. Full stack по замыслу.",
+    "lead": "Я руковожу фронтенд-командой в Lexawise: выбрал архитектуру для нашего следующего продукта и вывел сайт с проваленными Core Web Vitals в зелёную зону. Теперь добавляю бэкенд: Java и Spring Boot, начиная с API этого сайта.",
+    "meta": {
+        "description": "Техлид фронтенда в Lexawise. React, Next.js и TypeScript на фронтенде, Java и Spring Boot на бэкенде. Кейсы с решениями и компромиссами.",
+        "title": "Oel Estrada · Техлид фронтенда и full-stack-инженер"
+    },
+    "stack": {
+        "heading": "Инструменты, сгруппированные по тому, как я их использую"
+    }
+}

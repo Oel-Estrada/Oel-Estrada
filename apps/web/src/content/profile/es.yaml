@@ -1,0 +1,76 @@
+about:
+  - Empecé en La Habana en 2019, creando catálogos web y pequeñas apps Android en C++; después hice sitios web, plugins y herramientas en PHP, y mantuve sistemas en Laravel y CodeIgniter para una empresa del Reino Unido. Desde abril de 2023 trabajo en Lexawise, una plataforma de e-learning para preparar exámenes inmobiliarios, primero como ingeniero frontend y, desde mayo de 2026, como tech lead del equipo de frontend.
+  - 'En el día a día eso significa decisiones de arquitectura y de stack, code review, mentoría y el trabajo poco vistoso que mantiene rápido a un equipo: pipelines de CI que solo se ejecutan cuando deben, una migración de herramienta de build, y skills y agentes de IA para Claude, Codex y Copilot que apoyan el TDD y otras prácticas de ingeniería.'
+  - 'Estoy ampliando mi trabajo hacia el backend. Estudio Java 17 y Spring Boot 3.5 y los aplico sobre la marcha: he hecho mis primeras contribuciones al backend de Lexa, y la API de contacto de este sitio es la primera pieza pública.'
+  - Me formé como Técnico Medio en Informática (IPI Raúl Cepero Bonilla, La Habana, 2011–2014) y después estudié Ingeniería Informática en la CUJAE desde 2017. Lo dejé en tercer año, durante la pandemia.
+
+learning:
+  text: 'Sigo formándome en Platzi desde 2024: TypeScript, React, Java, PostgreSQL y desarrollo con IA'
+  link: perfil
+
+employers:
+  lexa:
+    name: Lexa Education Group (Lexawise)
+    place: En remoto, EE. UU.
+  freelance:
+    name: Por cuenta propia
+    place: En remoto
+  social-media-latino:
+    name: Social Media Latino Ltd
+    place: En remoto, Inglaterra
+  la-casita-verde:
+    name: La Casita Verde
+    place: La Habana, Cuba
+
+roles:
+  lexa-lead:
+    title: Tech Lead, Frontend Engineering
+    bullets:
+      - 'Lidero el equipo de frontend: code review, mentoría y coordinación con producto, diseño y marketing.'
+      - Definí la arquitectura y el stack del nuevo producto de la empresa, un sitio público y un back office, elegidos para encajar con el modelo de negocio.
+      - Creé skills y agentes de IA para Claude, Codex y GitHub Copilot que llevan el TDD y otras prácticas de ingeniería al trabajo diario del equipo.
+      - Llevé las Core Web Vitals del sitio de suspender a aprobar en todas las métricas.
+      - Configuré y ajusté los pipelines de CI/CD en GitHub para que las comprobaciones protejan la calidad sin ejecutarse cuando no cambió nada relevante.
+      - Desarrollo funcionalidades con Next.js, TypeScript y Tailwind CSS.
+  lexa-frontend:
+    title: Frontend Engineer
+    bullets:
+      - Construí la plataforma de e-learning de Lexawise con React, Redux y Styled Components.
+      - 'Participé en la migración de Create React App a Vite: prerenderizado del glosario y el blog, recuperación ante fallos en la precarga de chunks y la actualización posterior a Vite 7.'
+      - Integré ChatGPT en la plataforma.
+      - 'Trabajé con marketing en SEO: flujo de usuario, ventas y tasa de rebote.'
+      - Diseñé interfaces y prototipos interactivos en Figma; implementé animaciones; refactoricé para mejorar la semántica y la accesibilidad.
+  freelance:
+    title: Desarrollador freelance
+    bullets:
+      - 'Construí aplicaciones web a medida para clientes: landing pages, catálogos digitales y plugins en PHP.'
+      - Integré APIs externas en aplicaciones existentes.
+      - Desarrollé apps Android en C++ con Embarcadero.
+  social-media-latino:
+    title: Desarrollador web
+    bullets:
+      - Construí sitios web interactivos, landing pages y herramientas internas.
+      - Escribí plugins y scripts en PHP para funcionalidades internas; integré APIs y mantuve sistemas en Laravel y CodeIgniter.
+  la-casita-verde:
+    title: Desarrollador web
+    bullets:
+      - Construí aplicaciones web y catálogos digitales audiovisuales para la web.
+      - Desarrollé apps Android en C++ con Embarcadero.
+
+stack:
+  - label: Puesto actual
+    items: TypeScript, Next.js, Tailwind CSS.
+  - label: Plataforma Lexawise (2023–2026)
+    items: React, Redux, Styled Components, Vite.
+  - label: Estado
+    items: Redux y Redux Toolkit, Zustand.
+  - label: Backend
+    items: Java 17 y Spring Boot 3.5 (estudiando y aplicando); PHP con Laravel y CodeIgniter (2020–2023).
+  - label: Testing
+    items: Jest y Vitest con React Testing Library; Mock Service Worker para simular APIs.
+  - label: Calidad y entrega
+    items: GitHub Actions, code review, TDD, Core Web Vitals y Lighthouse, accesibilidad y HTML semántico, SEO.
+  - label: IA en el flujo de trabajo
+    items: Skills y agentes para Claude, Codex y GitHub Copilot; ChatGPT integrado en la plataforma Lexawise.
+  - label: Diseño
+    items: Figma.

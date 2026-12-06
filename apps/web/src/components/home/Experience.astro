@@ -1,0 +1,189 @@
+---
+/*
+ * The work log: employers most recent first, dates in the margin. Lexa
+ * holds two roles, so its pull-request count sits under the company, not
+ * under either role.
+ */
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { EMPLOYERS, getProfile, PR_STATS } from '@/lib/experience.ts';
+import {
+    formatDay,
+    formatMonth,
+    formatNumber,
+    type Month,
+} from '@/lib/format.ts';
+
+interface Props {
+    lang: Language;
+    number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+const profile = await getProfile(lang);
+
+const range = (start: Month, end: Month | null) =>
+    `${formatMonth(lang, start)} – ${end ? formatMonth(lang, end) : t('experience.now')}`;
+
+const employers = EMPLOYERS.map((employer) => {
+    const first = employer.roles.at(-1);
+    const last = employer.roles[0];
+    return {
+        ...employer,
+        text: profile.employers[employer.id],
+        span: first && last ? { start: first.start, end: last.end } : null,
+        roles: employer.roles.map((role) => ({
+            ...role,
+            text: profile.roles[role.id],
+        })),
+    };
+});
+
+const prs = t('experience.prs', {
+    since: formatMonth(lang, PR_STATS.since),
+    authored: formatNumber(lang, PR_STATS.authored),
+    reviewed: formatNumber(lang, PR_STATS.reviewed),
+    counted: formatDay(lang, PR_STATS.counted),
+});
+---
+
+<section id="experience" class="section" aria-labelledby="experience-h">
+    <div class="row">
+        <div class="sec-no">
+            <b>§{number}</b>
+            <span class="sec-label">{common('nav.experience')}</span>
+        </div>
+        <h2 id="experience-h">{t('experience.heading')}</h2>
+    </div>
+
+    <ol class="log">
+        {employers.map((employer) => (
+            <li class="row">
+                <span class="when">
+                    {employer.span && (
+                        <time datetime={employer.span.start}>
+                            {range(employer.span.start, employer.span.end)}
+                        </time>
+                    )}
+                </span>
+                <div>
+                    {employer.roles.length > 1 && (
+                        <p class="org">
+                            {employer.text?.name}, {employer.text?.place}
+                        </p>
+                    )}
+                    {employer.roles.map((role) => (
+                        <div class="role">
+                            <h3>
+                                {role.text?.title}
+                                {employer.roles.length === 1 && (
+                                    <span class="org-inline">
+                                        {employer.text?.name},{' '}
+                                        {employer.text?.place}
+                                    </span>
+                                )}
+                            </h3>
+                            {employer.roles.length > 1 && (
+                                <time class="sub" datetime={role.start}>
+                                    {range(role.start, role.end)}
+                                </time>
+                            )}
+                            <ul>
+                                {role.text?.bullets.map((bullet) => (
+                                    <li>{bullet}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                    {employer.id === PR_STATS.employer && (
+                        <p class="stats">{prs}</p>
+                    )}
+                </div>
+            </li>
+        ))}
+    </ol>
+</section>
+
+<style>
+    .log {
+        margin: calc(var(--cell) * 2) 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .log > li {
+        padding: var(--cell) 0;
+        border-top: var(--hair) solid var(--ink);
+    }
+
+    .log > li:last-child {
+        border-bottom: var(--hair) solid var(--ink);
+    }
+
+    .when,
+    .sub {
+        color: var(--ink-soft);
+        font: 400 var(--text-sm) / 1.5 var(--mono);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .when {
+        padding: 0.3em 28px 0 0;
+    }
+
+    .org {
+        margin: 0 0 var(--cell);
+        color: var(--ink-soft);
+    }
+
+    .role + .role {
+        margin-top: calc(var(--cell) * 1.25);
+    }
+
+    h3 {
+        margin: 0;
+    }
+
+    .org-inline {
+        display: block;
+        color: var(--ink-soft);
+        font-weight: 400;
+    }
+
+    .sub {
+        display: block;
+    }
+
+    ul {
+        max-width: 66ch;
+        margin: 8px 0 0;
+        padding-left: 1.1em;
+    }
+
+    ul li + li {
+        margin-top: 4px;
+    }
+
+    ul li::marker {
+        color: var(--pen);
+    }
+
+    .stats {
+        max-width: 66ch;
+        margin: calc(var(--cell) * 1.25) 0 0;
+        padding-top: 10px;
+        border-top: var(--hair) dashed var(--grid-major);
+        color: var(--ink-soft);
+        font-size: var(--text-md);
+        line-height: 1.55;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 860px) {
+        .when {
+            padding: 0 0 4px;
+        }
+    }
+</style>

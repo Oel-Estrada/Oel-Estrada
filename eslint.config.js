@@ -1,98 +1,38 @@
-import { createRequire } from 'module';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import js from '@eslint/js';
+import prettier from 'eslint-config-prettier';
+import astro from 'eslint-plugin-astro';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
-const require = createRequire(import.meta.url);
-const { FlatCompat } = require('@eslint/eslintrc');
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: require('@eslint/js').configs.recommended,
-});
-
-export default [
-    ...compat.extends(
-        'eslint:recommended',
-        'plugin:react/recommended',
-        'plugin:@typescript-eslint/recommended',
-        'plugin:prettier/recommended',
-    ),
+export default tseslint.config(
     {
         ignores: [
-            'node_modules/**',
-            'dist/**',
-            'build/**',
-            'public/**',
-            'pnpm-lock.yaml',
-            '.vite',
+            '**/dist/**',
+            '**/.astro/**',
+            '**/node_modules/**',
+            'docs/lab/**',
+            '.claude/**',
+            '.impeccable/**',
         ],
     },
+    js.configs.recommended,
+    ...tseslint.configs.recommended,
+    ...astro.configs.recommended,
     {
-        files: ['**/*.{ts,tsx,js,jsx}'],
         languageOptions: {
-            parser: require('@typescript-eslint/parser'),
-            parserOptions: {
-                ecmaVersion: 'latest',
-                sourceType: 'module',
-                ecmaFeatures: { jsx: true },
-            },
+            globals: { ...globals.browser, ...globals.node },
         },
-        plugins: {
-            react: require('eslint-plugin-react'),
-            '@typescript-eslint': require('@typescript-eslint/eslint-plugin'),
-            'react-hooks': require('eslint-plugin-react-hooks'),
-            'simple-import-sort': require('eslint-plugin-simple-import-sort'),
-            prettier: require('eslint-plugin-prettier'),
-        },
-        settings: { react: { version: 'detect' } },
+        plugins: { 'simple-import-sort': simpleImportSort },
         rules: {
-            'react/jsx-curly-brace-presence': [
-                'error',
-                { props: 'never', children: 'never' },
-            ],
-            'react/react-in-jsx-scope': 'off',
-            'react-hooks/rules-of-hooks': 'error',
-            'react-hooks/exhaustive-deps': 'warn',
-            'simple-import-sort/imports': [
-                'error',
-                {
-                    groups: [
-                        // 1. React and React runtime APIs
-                        [
-                            '^react(?:$|/)',
-                            '^react-dom(?:$|/)',
-                            '^react/jsx-runtime$',
-                            '^react/jsx-dev-runtime$',
-                        ],
-                        // 2. External libraries (npm packages, including scoped)
-                        ['^@?\\w'],
-                        // 3. Absolute project imports (alias @/)
-                        ['^@/'],
-                        // 4. Relative imports (parent then sibling)
-                        ['^\\.\\./', '^\\./'],
-                        // 5. Styles (CSS/SCSS)
-                        ['^.+\\.s?css$'],
-                        // 6. Assets (images, svgs, etc.)
-                        ['^.+\\.(png|jpe?g|gif|svg|webp|avif|ico)$'],
-                        // 7. Side effect imports
-                        ['^\\u0000'],
-                    ],
-                },
-            ],
+            'simple-import-sort/imports': 'error',
             'simple-import-sort/exports': 'error',
-            'prettier/prettier': 'error',
-            'no-unused-vars': 'off',
+            '@typescript-eslint/consistent-type-imports': 'error',
             '@typescript-eslint/no-unused-vars': [
                 'error',
                 { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
             ],
         },
     },
-    {
-        files: ['**/*.{ts,tsx}'],
-        rules: { '@typescript-eslint/consistent-type-imports': 'error' },
-    },
-];
+    prettier,
+);

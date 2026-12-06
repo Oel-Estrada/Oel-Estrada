@@ -1,0 +1,21 @@
+title: Una CI que solo ejecuta lo que cambió
+context: Lexawise, 2026. GitHub Actions para la aplicación web principal.
+summary: Un pipeline de pull requests que pasó de unos 10 minutos a unos 4 con la caché caliente.
+status: measured
+steps:
+  problem:
+    - Cada PR esperaba unos 10 minutos al pipeline completo, tocara lo que tocara.
+  decision:
+    - Filtros por ruta deciden qué jobs se ejecutan. Lint y tests corren en paralelo sobre dependencias en caché, y Jest ejecuta solo los tests relacionados con los archivos cambiados.
+    - En los PR, una comprobación del bundle de cliente (96 s) sustituye al build completo (unos 10 min). Los tests end-to-end solo corren en PR de release o cuando se etiquetan.
+  tradeoff:
+    - Los filtros pueden pasar por alto una dependencia. Una ejecución completa cada noche sobre `main` es la red de seguridad.
+  result:
+    - El pipeline de PR tarda 6 min 13 s con la caché fría y unos 4 min con la caché caliente.
+metrics:
+  caption: Antes y después del cambio, por pull request.
+  rows:
+    cold: Pipeline de PR, caché fría
+    warm: Pipeline de PR, caché caliente
+    lint: Lint
+    deps: Instalación de dependencias

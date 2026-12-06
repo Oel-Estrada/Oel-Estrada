@@ -23,4 +23,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.react-router/
+
+# Astro generated types
+.astro/
+
+# Environment (copy .env.example to .env)
+.env
+.env.*
+!.env.example
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Lab screenshots (regenerated with impeccable shot)
+docs/lab/shots/
+
+# CV print build (pnpm cv)
+.cv-build/

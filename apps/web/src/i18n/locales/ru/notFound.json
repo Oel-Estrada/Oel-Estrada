@@ -1,0 +1,18 @@
+{
+    "actions": {
+        "home": "На главную",
+        "work": "Смотреть кейсы"
+    },
+    "description": "Module not found: {route} перемещён или удалён из main.",
+    "meta": {
+        "description": "По этому адресу на сайте ничего нет."
+    },
+    "terminal": {
+        "command": "find-page {route}",
+        "header": "bash — 80x24",
+        "label": "Вывод терминала",
+        "output": "Error: маршрут {route} не найден",
+        "prompt": "➜ portfolio (main) $"
+    },
+    "title": "Страница не найдена"
+}

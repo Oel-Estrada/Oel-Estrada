@@ -1,3 +1,6 @@
+packages:
+  - apps/web
+
 onlyBuiltDependencies:
   - esbuild
-  - unrs-resolver
+  - sharp

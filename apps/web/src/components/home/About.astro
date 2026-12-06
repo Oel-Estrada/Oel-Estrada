@@ -1,0 +1,43 @@
+---
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { getProfile } from '@/lib/experience.ts';
+import { LINKS } from '@/lib/site.ts';
+
+interface Props {
+    lang: Language;
+    number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+const { about, learning } = await getProfile(lang);
+---
+
+<section id="about" class="section" aria-labelledby="about-h">
+    <div class="row">
+        <div class="sec-no">
+            <b>§{number}</b>
+            <span class="sec-label">{common('nav.about')}</span>
+        </div>
+        <div>
+            <h2 id="about-h">{t('about.heading')}</h2>
+            <div class="prose body">
+                {about.map((paragraph) => (
+                    <p>{paragraph}</p>
+                ))}
+                <p>
+                    {learning.text} (<a href={LINKS.platzi}>{learning.link}</a>
+                    ).
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .body {
+        margin-top: calc(var(--cell) * 1.5);
+    }
+</style>

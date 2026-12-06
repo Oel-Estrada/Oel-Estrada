@@ -1,0 +1,40 @@
+{
+    "cv": {
+        "download": "Скачать резюме",
+        "fallback": "PDF, только на испанском",
+        "format": "PDF"
+    },
+    "footer": {
+        "built": "Сделано на Astro и Spring Boot.",
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "location": "Калуга, Россия · Удалённо, UTC+3",
+        "source": "Исходный код на GitHub"
+    },
+    "name": "Oel Estrada Campos",
+    "nav": {
+        "about": "Обо мне",
+        "contact": "Контакты",
+        "experience": "Опыт",
+        "label": "Основное меню",
+        "language": "Язык",
+        "skip": "Перейти к содержанию",
+        "stack": "Стек",
+        "work": "Кейсы"
+    },
+    "role": "Tech Lead, Frontend Engineering, Lexawise",
+    "theme": {
+        "auto": "Авто",
+        "dark": "Тёмная",
+        "label": "Тема",
+        "light": "Светлая",
+        "switch": "Сменить тему, сейчас {current}"
+    },
+    "titleblock": {
+        "location": "Где",
+        "locationValue": "Калуга, Россия, удалённо",
+        "name": "Имя",
+        "role": "Должность",
+        "updated": "Обновлено"
+    }
+}

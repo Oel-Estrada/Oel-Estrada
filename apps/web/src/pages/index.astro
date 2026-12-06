@@ -1,0 +1,48 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import {
+    DEFAULT_LANGUAGE,
+    LANGUAGE_NAMES,
+    SUPPORTED_LANGUAGES,
+} from '@/i18n/shared.ts';
+
+/*
+ * The bare domain sends visitors to their browser's language when the site
+ * has it, and to English otherwise. Without JavaScript the meta refresh
+ * goes to English and the links stay visible.
+ */
+const homes = Object.fromEntries(
+    SUPPORTED_LANGUAGES.map((code) => [code, getRelativeLocaleUrl(code, '')]),
+);
+const fallback = homes[DEFAULT_LANGUAGE];
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>Oel Estrada Campos</title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <script is:inline define:vars={{ homes, fallback }}>
+            const match = navigator.languages
+                .map((tag) => tag.slice(0, 2).toLowerCase())
+                .find((code) => code in homes);
+            location.replace(match ? homes[match] : fallback);
+        </script>
+        <meta http-equiv="refresh" content={`0; url=${fallback}`} />
+    </head>
+    <body>
+        <ul>
+            {SUPPORTED_LANGUAGES.map((code) => (
+                <li>
+                    <a href={homes[code]} lang={code}>
+                        {LANGUAGE_NAMES[code]}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </body>
+</html>

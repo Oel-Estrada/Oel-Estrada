@@ -1,0 +1,84 @@
+---
+/*
+ * The other case studies, as the contents page of the pad: case number in
+ * the margin, title as the link, one line of summary.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import type { NumberedCase } from '@/lib/work.ts';
+
+interface Props {
+    lang: Language;
+    items: NumberedCase[];
+}
+
+const { lang, items } = Astro.props;
+const t = useTranslations(lang, 'work');
+---
+
+<div class="row index">
+    <div class="marg" aria-hidden="true"></div>
+    <h3 id="more-cases">{t('index.heading')}</h3>
+</div>
+<ol class="list" aria-labelledby="more-cases">
+    {items.map((item) => (
+        <li class="row">
+            <span class="marg">
+                <b>§{item.number}</b>
+            </span>
+            <div>
+                <a
+                    class="title"
+                    href={getRelativeLocaleUrl(lang, `work/${item.slug}`)}
+                >
+                    {item.entry.data.title}
+                </a>
+                <p>{item.entry.data.summary}</p>
+            </div>
+        </li>
+    ))}
+</ol>
+
+<style>
+    .index {
+        margin-top: calc(var(--cell) * 3);
+    }
+
+    .index h3 {
+        margin: 0;
+    }
+
+    .list {
+        margin: var(--cell) 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .list li {
+        padding: 14px 0;
+        border-top: var(--hair) solid var(--ink);
+    }
+
+    .list li:last-child {
+        border-bottom: var(--hair) solid var(--ink);
+    }
+
+    .title {
+        font-size: var(--text-h3);
+        font-weight: 600;
+        line-height: 1.35;
+        text-decoration-color: var(--grid-major);
+    }
+
+    .title:hover {
+        text-decoration-color: currentcolor;
+    }
+
+    p {
+        max-width: 64ch;
+        margin: 4px 0 0;
+        color: var(--ink-soft);
+    }
+</style>
