@@ -1,0 +1,18 @@
+{
+    "actions": {
+        "home": "Ir a la página de inicio",
+        "work": "Ver los casos de estudio"
+    },
+    "description": "Module not found: {route} se movió o se borró de main.",
+    "meta": {
+        "description": "Esta dirección no corresponde a ninguna página del sitio."
+    },
+    "terminal": {
+        "command": "find-page {route}",
+        "header": "bash — 80x24",
+        "label": "Salida de la terminal",
+        "output": "Error: ninguna ruta coincide con {route}",
+        "prompt": "➜ portfolio (main) $"
+    },
+    "title": "Página no encontrada"
+}
