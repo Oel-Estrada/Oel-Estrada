@@ -65,6 +65,12 @@ pnpm i18n:sync      # interactive sync from the reference language
   `.impeccable/surfaces/apps-web-src-pages-lang-index-astro.md` (local,
   not committed). Never copy it into source or rendered output.
 - Contact data lives only in `apps/web/src/lib/site.ts`.
+- Open Graph cards (`apps/web/public/og/{lang}.png`) are rendered from
+  `src/pages/og/[lang].astro`, which only builds with `OG_TEMPLATES=1`.
+  After changing the headline, role or the card itself: run
+  `OG_TEMPLATES=1 pnpm dev`, capture `/og/{lang}/` at 1200×630 for each
+  language, copy the captures over the PNGs and keep their embedded origin
+  note.
 
 ## Conventions
 

@@ -1,0 +1,143 @@
+---
+/*
+ * Open Graph card template, 1200×630. It only exists when OG_TEMPLATES=1, so
+ * production builds never ship it. To refresh the cards in public/og/:
+ *
+ *   OG_TEMPLATES=1 pnpm dev
+ *   impeccable shot http://localhost:4321/og/en/ --viewport 1200x630
+ *
+ * and copy each capture to public/og/{lang}.png (see CLAUDE.md).
+ */
+import '@/styles/global.css';
+
+import type { GetStaticPaths } from 'astro';
+import { Font } from 'astro:assets';
+
+import { type Language, SUPPORTED_LANGUAGES } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+
+export const getStaticPaths = (() =>
+    import.meta.env['OG_TEMPLATES'] === '1'
+        ? SUPPORTED_LANGUAGES.map((lang) => ({ params: { lang } }))
+        : []) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Language;
+const t = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex" />
+        <title>OG {lang}</title>
+        <Font cssVariable="--font-serif" />
+        <Font cssVariable="--font-mono" />
+    </head>
+    <body>
+        <div class="card">
+            <div class="titleblock">
+                <div>
+                    <span class="k">{common('titleblock.name')}</span>
+                    <span class="v">{common('name')}</span>
+                </div>
+                <div>
+                    <span class="k">{common('titleblock.role')}</span>
+                    <span class="v">{common('role')}</span>
+                </div>
+                <div>
+                    <span class="k">URL</span>
+                    <span class="v">oelestrada.ru</span>
+                </div>
+            </div>
+            <p class="marg" aria-hidden="true">
+                §0
+            </p>
+            <p class="headline">{t('headline')}</p>
+        </div>
+    </body>
+</html>
+
+<style>
+    body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background-size:
+            100px 100px,
+            100px 100px,
+            20px 20px,
+            20px 20px;
+    }
+
+    .card {
+        position: relative;
+        height: 100%;
+        padding: 40px 60px;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 216px;
+        border-left: 1.5px solid var(--pen);
+        opacity: 0.55;
+    }
+
+    .titleblock {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1.6fr 1fr;
+        border: 2px solid var(--ink);
+        background: var(--paper);
+        font: 400 20px / 1.35 var(--mono);
+    }
+
+    .titleblock > div {
+        padding: 12px 18px;
+        border-left: 1.5px solid var(--ink);
+    }
+
+    .titleblock > div:first-child {
+        border-left: 0;
+    }
+
+    .k {
+        display: block;
+        color: var(--ink-soft);
+        font-size: 16px;
+    }
+
+    .v {
+        display: block;
+        font-weight: 600;
+    }
+
+    .marg {
+        position: absolute;
+        left: 60px;
+        top: 214px;
+        margin: 0;
+        color: var(--pen);
+        font: 600 22px / 1 var(--mono);
+    }
+
+    .headline {
+        max-width: 13ch;
+        margin: 70px 0 0 172px;
+        font-size: 96px;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+    }
+
+    .headline:lang(ru) {
+        max-width: 15ch;
+        font-size: 84px;
+    }
+</style>
