@@ -90,6 +90,98 @@ svg {
     border: 0;
 }
 
+code {
+    padding: 0 0.2em;
+    background: var(--pen-wash);
+    font: 400 0.86em / 1 var(--mono);
+}
+
+/*
+ * Sheet layout. Every block sits on two columns: the margin, left of the
+ * pen rule, holds numbers and notes; the body holds the writing.
+ */
+.row {
+    display: grid;
+    grid-template-columns: var(--margin) minmax(0, 1fr);
+}
+
+.marg {
+    padding: 0.35em 28px 0 0;
+    color: var(--pen);
+    font: 400 var(--text-sm) / 1.5 var(--mono);
+}
+
+.marg b {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.section {
+    margin-top: calc(var(--cell) * 7);
+}
+
+.sec-no {
+    padding: 0.6em 28px 0 0;
+    color: var(--pen);
+    font: 400 0.875rem / 1.5 var(--mono);
+}
+
+.sec-no b {
+    display: block;
+    font-weight: 600;
+}
+
+h2 {
+    max-width: 24ch;
+    margin: 0;
+    font-size: var(--text-h2);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+h3 {
+    margin: 0 0 6px;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+}
+
+.prose {
+    max-width: 66ch;
+}
+
+.prose p {
+    margin: 0 0 12px;
+}
+
+.prose p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .marg,
+    .sec-no {
+        padding: 0 0 6px;
+    }
+
+    .marg b,
+    .sec-no b {
+        display: inline;
+        margin-right: 8px;
+    }
+
+    .section {
+        margin-top: calc(var(--cell) * 5);
+    }
+}
+
 /* Buttons are rubber-stamped on the pad: mono, square, ink. */
 .btn {
     display: inline-block;

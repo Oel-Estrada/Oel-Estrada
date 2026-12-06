@@ -1,18 +1,21 @@
 import enCommon from './locales/en/common.json';
 import enHome from './locales/en/home.json';
 import enNotFound from './locales/en/notFound.json';
+import enWork from './locales/en/work.json';
 import esCommon from './locales/es/common.json';
 import esHome from './locales/es/home.json';
 import esNotFound from './locales/es/notFound.json';
+import esWork from './locales/es/work.json';
 import ruCommon from './locales/ru/common.json';
 import ruHome from './locales/ru/home.json';
 import ruNotFound from './locales/ru/notFound.json';
+import ruWork from './locales/ru/work.json';
 import type { Language } from './shared.ts';
 
 const DICTIONARIES = {
-    en: { common: enCommon, home: enHome, notFound: enNotFound },
-    es: { common: esCommon, home: esHome, notFound: esNotFound },
-    ru: { common: ruCommon, home: ruHome, notFound: ruNotFound },
+    en: { common: enCommon, home: enHome, notFound: enNotFound, work: enWork },
+    es: { common: esCommon, home: esHome, notFound: esNotFound, work: esWork },
+    ru: { common: ruCommon, home: ruHome, notFound: ruNotFound, work: ruWork },
 } as const;
 
 /** The English files are the reference: their shape defines the keys. */

@@ -1,0 +1,201 @@
+---
+/*
+ * One case study as a worked sheet: the case number in the margin, the
+ * title, then problem, decision, trade-off and result as numbered steps.
+ * The home page renders the featured case with an h2; its own page uses
+ * an h1.
+ */
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { formatMeasure, inline } from '@/lib/format.ts';
+import type { NumberedCase } from '@/lib/work.ts';
+
+import CwvFigure from './CwvFigure.astro';
+
+interface Props {
+    lang: Language;
+    item: NumberedCase;
+    level: 'h1' | 'h2';
+}
+
+const { lang, item, level: Heading } = Astro.props;
+const t = useTranslations(lang, 'work');
+const common = useTranslations(lang, 'common');
+const { data } = item.entry;
+const n = item.number;
+const headingId = `case-${item.slug}`;
+
+const steps = [
+    { key: 'problem', label: t('steps.problem'), text: data.steps.problem },
+    { key: 'decision', label: t('steps.decision'), text: data.steps.decision },
+    { key: 'tradeoff', label: t('steps.tradeoff'), text: data.steps.tradeoff },
+    { key: 'result', label: t('steps.result'), text: data.steps.result },
+] as const;
+
+const status = data.status === 'measured' ? null : t(`status.${data.status}`);
+const rows = Object.entries(item.metrics).map(([id, row]) => ({
+    label: data.metrics?.rows[id] ?? id,
+    before: formatMeasure(lang, row.before),
+    after: formatMeasure(lang, row.after),
+}));
+---
+
+<article class="case" aria-labelledby={headingId}>
+    <div class="row">
+        <div class="sec-no">
+            <b>§{n}</b>
+            {common('nav.work')}
+        </div>
+        <div>
+            <Heading id={headingId} class:list={['title', Heading]}>
+                {data.title}
+            </Heading>
+            <p class="context">{data.context}</p>
+            {item.slug === 'core-web-vitals' && (
+                <CwvFigure lang={lang} number={n} />
+            )}
+        </div>
+    </div>
+
+    <div class="steps">
+        {steps.map((step, index) => (
+            <div class="row step">
+                <div class="marg">
+                    <b>
+                        {n}.{index + 1}
+                    </b>
+                    {step.label}
+                    {step.key === 'result' && status && (
+                        <span class="status">{status}</span>
+                    )}
+                </div>
+                <div class="prose">
+                    {step.text.map((paragraph) => (
+                        <p set:html={inline(paragraph)} />
+                    ))}
+                    {step.key === 'result' && rows.length > 0 && (
+                        <table class="metrics">
+                            <caption>{data.metrics?.caption}</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">{t('metrics.measure')}</th>
+                                    <th scope="col">{t('metrics.before')}</th>
+                                    <th scope="col">{t('metrics.after')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {rows.map((row) => (
+                                    <tr>
+                                        <th scope="row">{row.label}</th>
+                                        <td>{row.before}</td>
+                                        <td class="after">{row.after}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    )}
+                </div>
+            </div>
+        ))}
+    </div>
+</article>
+
+<style>
+    .title {
+        max-width: 24ch;
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+    }
+
+    h1.title {
+        font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+    }
+
+    h2.title {
+        font-size: var(--text-h2);
+        line-height: 1.08;
+    }
+
+    .context {
+        max-width: 62ch;
+        margin: var(--cell) 0 0;
+        color: var(--ink-soft);
+    }
+
+    .steps {
+        margin-top: calc(var(--cell) * 2);
+    }
+
+    .step {
+        padding: var(--cell) 0;
+        border-top: var(--hair) dashed var(--grid-major);
+    }
+
+    .step:first-child {
+        border-top: 0;
+    }
+
+    .status {
+        display: block;
+        margin-top: 4px;
+        color: var(--ink-soft);
+    }
+
+    .metrics {
+        margin: calc(var(--cell) * 0.75) 0 0;
+        border-collapse: collapse;
+        background: var(--paper-raised);
+        font: 400 0.8125rem / 1.45 var(--mono);
+        font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+        padding-bottom: 6px;
+        color: var(--ink-soft);
+        font-size: var(--text-sm);
+        text-align: left;
+        caption-side: top;
+    }
+
+    th,
+    td {
+        padding: 6px 12px;
+        border: var(--hair) solid var(--ink);
+        text-align: right;
+    }
+
+    td {
+        white-space: nowrap;
+    }
+
+    th:first-child {
+        text-align: left;
+    }
+
+    thead th {
+        font-weight: 600;
+    }
+
+    tbody th {
+        font-weight: 400;
+    }
+
+    .after {
+        color: var(--pen);
+        font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+        .metrics {
+            font-size: var(--text-sm);
+        }
+
+        th,
+        td {
+            padding: 6px 8px;
+        }
+    }
+</style>

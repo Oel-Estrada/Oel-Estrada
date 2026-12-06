@@ -57,15 +57,9 @@ const facts = [
 </section>
 
 <style>
-    .row {
-        display: grid;
-        grid-template-columns: var(--margin) minmax(0, 1fr);
-    }
-
-    .marg {
-        padding: 0.6em 28px 0 0;
-        color: var(--pen);
-        font: 600 var(--text-sm) / 1.5 var(--mono);
+    .hero .marg {
+        padding-top: 0.6em;
+        font-weight: 600;
     }
 
     .hero {
@@ -133,12 +127,8 @@ const facts = [
     }
 
     @media (max-width: 860px) {
-        .row {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        .marg {
-            padding: 0 0 6px;
+        .hero .marg {
+            padding-top: 0;
         }
 
         .hero {

@@ -1,0 +1,14 @@
+title: 'My first Spring Boot feature: a field-data collector for Web Vitals'
+context: Lexawise, 2026. The company's Java backend.
+summary: A real-user-monitoring endpoint, built end to end with tests, to see Web Vitals per page template.
+status: qualitative
+steps:
+  problem:
+    - Field data from CrUX covers the whole site, not each page type, so we couldn't tell which page templates pulled the p75 of LCP, INP and CLS down.
+    - The field measurements we already sent through analytics arrived almost empty (1 LCP and 3 INP samples in 53 days), because the analytics setup filtered most sessions out. We needed our own per-template data to decide what to optimize.
+  decision:
+    - "A real-user-monitoring endpoint in the company's Spring Boot backend: an entity and Flyway migration, a controller and service, a rate-limit interceptor, an asynchronous writer, and a scheduled job that deletes expired rows."
+  tradeoff:
+    - Storing our own metrics means owning retention and abuse protection, hence the rate limit and the cleanup job.
+  result:
+    - One small feature built end to end with unit and integration tests (about 1,570 lines across three commits). Small on purpose; it's the bridge between my performance work and the backend.

@@ -1,0 +1,21 @@
+title: 'Core Web Vitals: from 30/100 to passing field data'
+context: Lexawise, 2026. The home page of an e-learning platform, measured on mobile.
+summary: A home page at 30/100 on Lighthouse mobile, brought to passing Core Web Vitals in the field data.
+status: measured
+steps:
+  problem:
+    - The Lexawise home page scored 30/100 on Lighthouse mobile (FCP 6.8 s, LCP 9.7 s, TBT 1,750 ms) and 53/100 on desktop.
+    - HTML was never cached at the edge, so TTFB reached 12 s; the page shipped 57 `modulepreload` tags; third-party scripts dominated blocking time.
+  decision:
+    - Judge by field data (CrUX p75), not by one lab run. For lab checks, take the median of three cold runs and compare A/B builds side by side. Since October 2026 no performance PR merges without A/B proof.
+  tradeoff:
+    - Slower delivery. Every idea costs a measurement, and several were measured and dropped, each one logged with its numbers so nobody retries it blind.
+  result:
+    - CrUX passed on mobile and desktop in October 2026.
+    - Mobile LCP slipped back over the threshold in November, when network round-trip times in the field data more than doubled. As of 6 December 2026 CrUX passes again (mobile LCP 2.3 s, CLS 0), and Lighthouse mobile reads 68 performance, 100 accessibility, 100 best practices and 100 SEO.
+metrics:
+  caption: Before and after the work.
+  rows:
+    lcp: Mobile LCP p75 (field)
+    hero: One hero image
+    cls: Blog font-swap CLS

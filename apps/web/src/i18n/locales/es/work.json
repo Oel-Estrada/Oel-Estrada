@@ -1,0 +1,51 @@
+{
+    "detail": {
+        "all": "Todos los casos de estudio",
+        "next": "Siguiente caso de estudio",
+        "title": "{title} · Oel Estrada"
+    },
+    "figure": {
+        "browser": "Navegador móvil",
+        "caption": "Fig. {number}.1 Recorrido de la petición antes del arreglo, tal como lo describe el caso.",
+        "desc": "Un navegador móvil pide la página al edge. El edge nunca cachea el HTML, así que cada petición llega al origen y el tiempo hasta el primer byte alcanza {ttfb}. Después la página carga 57 etiquetas modulepreload y scripts de terceros que bloquean el hilo principal durante {tbt}.",
+        "edge": "Edge",
+        "homePage": "página de inicio",
+        "lcp": "LCP {value} (laboratorio)",
+        "miss": "fallo, en cada petición",
+        "missNarrow": {
+            "first": "fallo, en cada",
+            "second": "petición"
+        },
+        "notCached": "HTML sin caché",
+        "origin": "Origen",
+        "shipped": "Lo que enviaba la página",
+        "tbt": "TBT {value}",
+        "thirdParty": "scripts de terceros en el hilo principal",
+        "thirdPartyNarrow": "scripts de terceros",
+        "title": "Recorrido de la petición antes del arreglo",
+        "ttfb": "TTFB de hasta {value}",
+        "ttfbNarrow": {
+            "first": "TTFB de",
+            "second": "hasta {value}"
+        }
+    },
+    "index": {
+        "heading": "Más casos de estudio",
+        "read": "Leer el caso de estudio"
+    },
+    "metrics": {
+        "after": "Después",
+        "before": "Antes",
+        "measure": "Medida"
+    },
+    "status": {
+        "pending": "Aún sin cifra",
+        "qualitative": "Cualitativo"
+    },
+    "steps": {
+        "decision": "Decisión",
+        "problem": "Problema",
+        "result": "Resultado",
+        "tradeoff": "Compromiso"
+    }
+}
