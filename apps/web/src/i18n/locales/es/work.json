@@ -10,7 +10,7 @@
         "desc": "Un navegador móvil pide la página al edge. El edge nunca cachea el HTML, así que cada petición llega al origen y el tiempo hasta el primer byte alcanza {ttfb}. Después la página carga 57 etiquetas modulepreload y scripts de terceros que bloquean el hilo principal durante {tbt}.",
         "edge": "Edge",
         "homePage": "página de inicio",
-        "lcp": "LCP {value} (laboratorio)",
+        "lcp": "LCP {value} (lab.)",
         "miss": "fallo, en cada petición",
         "missNarrow": {
             "first": "fallo, en cada",
