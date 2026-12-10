@@ -74,25 +74,40 @@ const rows = Object.entries(item.metrics).map(([id, row]) => ({
                         <p set:html={inline(paragraph)} />
                     ))}
                     {step.key === 'result' && rows.length > 0 && (
-                        <table class="metrics">
-                            <caption>{data.metrics?.caption}</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">{t('metrics.measure')}</th>
-                                    <th scope="col">{t('metrics.before')}</th>
-                                    <th scope="col">{t('metrics.after')}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {rows.map((row) => (
+                        <div
+                            class="metrics-scroll"
+                            role="region"
+                            tabindex="0"
+                            aria-labelledby={`${headingId}-metrics`}
+                        >
+                            <table class="metrics">
+                                <caption id={`${headingId}-metrics`}>
+                                    {data.metrics?.caption}
+                                </caption>
+                                <thead>
                                     <tr>
-                                        <th scope="row">{row.label}</th>
-                                        <td>{row.before}</td>
-                                        <td class="after">{row.after}</td>
+                                        <th scope="col">
+                                            {t('metrics.measure')}
+                                        </th>
+                                        <th scope="col">
+                                            {t('metrics.before')}
+                                        </th>
+                                        <th scope="col">
+                                            {t('metrics.after')}
+                                        </th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {rows.map((row) => (
+                                        <tr>
+                                            <th scope="row">{row.label}</th>
+                                            <td>{row.before}</td>
+                                            <td class="after">{row.after}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     )}
                 </div>
             </div>
@@ -144,8 +159,18 @@ const rows = Object.entries(item.metrics).map(([id, row]) => ({
         color: var(--ink-soft);
     }
 
-    .metrics {
+    /*
+     * On the narrowest phones a long row label (Russian) can outgrow the
+     * column; the table scrolls inside its own region instead of the page.
+     */
+    .metrics-scroll {
+        max-width: 100%;
         margin: calc(var(--cell) * 0.75) 0 0;
+        overflow-x: auto;
+    }
+
+    .metrics {
+        margin: 0;
         border-collapse: collapse;
         background: var(--paper-raised);
         font: 400 0.8125rem / 1.45 var(--mono);

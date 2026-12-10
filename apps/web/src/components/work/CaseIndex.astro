@@ -20,7 +20,8 @@ const t = useTranslations(lang, 'work');
 
 <div class="row index">
     <div class="marg" aria-hidden="true"></div>
-    <h3 id="more-cases">{t('index.heading')}</h3>
+    <!-- h2: a sibling of the featured case, not a part of it. -->
+    <h2 id="more-cases">{t('index.heading')}</h2>
 </div>
 <ol class="list" aria-labelledby="more-cases">
     {items.map((item) => (
@@ -46,8 +47,14 @@ const t = useTranslations(lang, 'work');
         margin-top: calc(var(--cell) * 3);
     }
 
-    .index h3 {
+    /* Ranked as h2 in the outline, set at h3 size: it labels a list. */
+    .index h2 {
+        max-width: none;
         margin: 0;
+        font-size: var(--text-h3);
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.005em;
     }
 
     .list {
