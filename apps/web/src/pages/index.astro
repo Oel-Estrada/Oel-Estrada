@@ -4,8 +4,10 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import {
     DEFAULT_LANGUAGE,
     LANGUAGE_NAMES,
+    SITE_URL,
     SUPPORTED_LANGUAGES,
 } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
 
 /*
  * The bare domain sends visitors to their browser's language when the site
@@ -16,6 +18,10 @@ const homes = Object.fromEntries(
     SUPPORTED_LANGUAGES.map((code) => [code, getRelativeLocaleUrl(code, '')]),
 );
 const fallback = homes[DEFAULT_LANGUAGE];
+
+// Link previews read this page without running JavaScript: they get the
+// default language's card.
+const t = useTranslations(DEFAULT_LANGUAGE, 'home');
 ---
 
 <!doctype html>
@@ -25,6 +31,18 @@ const fallback = homes[DEFAULT_LANGUAGE];
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex" />
         <title>Oel Estrada Campos</title>
+        <meta name="description" content={t('meta.description')} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={t('meta.title')} />
+        <meta property="og:description" content={t('meta.description')} />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta
+            property="og:image"
+            content={`${SITE_URL}/og/${DEFAULT_LANGUAGE}.png`}
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <script is:inline define:vars={{ homes, fallback }}>
             const match = navigator.languages
