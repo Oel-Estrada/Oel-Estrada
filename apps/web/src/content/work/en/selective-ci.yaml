@@ -1,0 +1,21 @@
+title: CI that runs only what changed
+context: Lexawise, 2026. GitHub Actions for the main web app.
+summary: A pull-request pipeline from about 10 minutes to about 4 with warm caches.
+status: measured
+steps:
+  problem:
+    - Every PR waited about 10 minutes for the full pipeline, whatever it touched.
+  decision:
+    - Path filters decide which jobs run. Lint and tests run in parallel on cached dependencies, and Jest runs only the tests related to the changed files.
+    - On PRs a client-only bundle check (96 s) replaces the full build (about 10 min). End-to-end tests run only on release PRs or when labelled.
+  tradeoff:
+    - Filters can miss a dependency. A nightly full run on `main` is the safety net.
+  result:
+    - The PR pipeline takes 6 min 13 s with cold caches and about 4 min warm.
+metrics:
+  caption: Before and after the change, per pull request.
+  rows:
+    cold: PR pipeline, cold caches
+    warm: PR pipeline, warm caches
+    lint: Lint
+    deps: Dependency setup

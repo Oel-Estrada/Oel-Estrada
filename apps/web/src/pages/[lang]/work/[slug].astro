@@ -1,0 +1,97 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import CaseStudy from '@/components/work/CaseStudy.astro';
+import { type Language, SUPPORTED_LANGUAGES } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import Sheet from '@/layouts/Sheet.astro';
+import { CASES, getCases } from '@/lib/work.ts';
+
+export const getStaticPaths = (() =>
+    SUPPORTED_LANGUAGES.flatMap((lang) =>
+        CASES.map((slug) => ({ params: { lang, slug } })),
+    )) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Language;
+const slug = Astro.params.slug;
+const t = useTranslations(lang, 'work');
+
+const cases = await getCases(lang);
+const index = cases.findIndex((item) => item.slug === slug);
+const item = cases[index];
+if (!item) throw new Error(`Unknown case ${lang}/${slug}`);
+const next = cases[(index + 1) % cases.length];
+
+const home = getRelativeLocaleUrl(lang, '');
+---
+
+<Sheet
+    lang={lang}
+    title={t('detail.title', { title: item.entry.data.title })}
+    description={item.entry.data.summary}
+    path={`work/${item.slug}`}
+>
+    <div class="page-top">
+        <CaseStudy lang={lang} item={item} level="h1" />
+    </div>
+
+    <nav class="row pager" aria-label={t('detail.all')}>
+        <div></div>
+        <ul>
+            <li>
+                <a href={`${home}#work`}>{t('detail.all')}</a>
+            </li>
+            {next && next.slug !== item.slug && (
+                <li>
+                    <span class="k">{t('detail.next')}</span>
+                    <a href={getRelativeLocaleUrl(lang, `work/${next.slug}`)}>
+                        §{next.number} {next.entry.data.title}
+                    </a>
+                </li>
+            )}
+        </ul>
+    </nav>
+</Sheet>
+
+<style>
+    .page-top {
+        margin-top: calc(var(--cell) * 4);
+    }
+
+    .pager {
+        margin-top: calc(var(--cell) * 3);
+        padding-top: var(--cell);
+        border-top: var(--rule) solid var(--ink);
+    }
+
+    .pager ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--cell) calc(var(--cell) * 3);
+        justify-content: space-between;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .pager li {
+        max-width: 44ch;
+    }
+
+    .pager a {
+        font-weight: 600;
+    }
+
+    .k {
+        display: block;
+        color: var(--ink-soft);
+        font: 400 var(--text-sm) / 1.5 var(--mono);
+    }
+
+    @media (max-width: 860px) {
+        .page-top {
+            margin-top: calc(var(--cell) * 2.5);
+        }
+    }
+</style>

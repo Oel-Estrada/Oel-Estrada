@@ -1,0 +1,15 @@
+title: 'Architecture of the new product: a static student app and a back office'
+context: Lexawise, 2026. The company's next product, before launch.
+summary: Two Next.js apps in one monorepo, two UI libraries on purpose, and every decision recorded with its evidence.
+status: pending
+steps:
+  problem:
+    - "The company's new product needed a student-facing app and an admin back office. The two had opposite inputs: the student app had a Figma design and no table requirement; the admin had a table requirement and no designs."
+  decision:
+    - An Nx and pnpm monorepo with two Next.js 16, React 19 and Tailwind v4 apps. Static export with no Node server. Radix primitives for the student app, Ant Design for the admin, and one design-token source.
+    - Each decision lives in an ADR, and every claim in an ADR is graded MEASURED, READ or INFERRED, so readers know what was tested and what was assumed.
+  tradeoff:
+    - Static export gives up server rendering per request and pushes dynamic work to the client and the API. Two UI libraries mean two theming conventions and two update paths.
+    - "One library for both was rejected: it meant either overriding a design system to reach the Figma output or hand-building the tables a library already ships. A measured cost stays on record too: about 128 KB of the admin library's CSS is inlined into each page."
+  result:
+    - No figure to publish yet. The measured result comes with the launch, for example Lighthouse and CrUX for the student app.

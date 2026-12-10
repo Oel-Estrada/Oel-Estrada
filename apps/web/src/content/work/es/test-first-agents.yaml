@@ -1,0 +1,14 @@
+title: Agentes de IA que escriben primero el test que falla
+context: Lexawise, 2026. El flujo de trabajo del equipo con Claude, Codex y GitHub Copilot.
+summary: Un pipeline de cuatro agentes en el que los tests salen de la especificación, antes de que exista el código.
+status: qualitative
+steps:
+  problem:
+    - 'Los agentes de IA escribían más código del que el equipo podía revisar, y ajustaban la evidencia al resultado: los tests escritos después del código aprueban lo que haga, bugs incluidos; un test que falla se edita en lugar del código; los mocks son tan completos que el test no puede fallar. Un umbral de cobertura no detecta nada de eso.'
+  decision:
+    - Un pipeline de cuatro agentes (redactor de la especificación, autor de los tests, implementador, revisor) con hooks que validan cada paso. El autor de los tests escribe tests que fallan a partir de la especificación sin leer la implementación, uno por criterio de aceptación.
+    - Un solo conjunto de definiciones de agentes y skills sirve a Claude, Codex y Copilot. Codex pasó de 10 agentes duplicados a 6 que apuntan a los archivos compartidos.
+  tradeoff:
+    - Más ceremonia por funcionalidad, y hay que escribir la especificación primero.
+  result:
+    - 'Toda funcionalidad nueva del nuevo producto empieza con este pipeline. Más allá de eso el resultado es cualitativo: no hay métrica de productividad y no se afirma ninguna.'

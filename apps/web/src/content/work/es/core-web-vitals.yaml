@@ -1,0 +1,21 @@
+title: 'Core Web Vitals: de 30/100 a aprobar con datos de campo'
+context: Lexawise, 2026. La página de inicio de una plataforma de e-learning, medida en móvil.
+summary: Una página de inicio con 30/100 en Lighthouse móvil, llevada a aprobar las Core Web Vitals con datos de campo.
+status: measured
+steps:
+  problem:
+    - La página de inicio de Lexawise sacaba 30/100 en Lighthouse móvil (FCP 6,8 s, LCP 9,7 s, TBT 1750 ms) y 53/100 en escritorio.
+    - El HTML nunca se cacheaba en el edge, así que el TTFB llegaba a 12 s; la página enviaba 57 etiquetas `modulepreload`; los scripts de terceros dominaban el tiempo de bloqueo.
+  decision:
+    - Juzgar por datos de campo (p75 de CrUX), no por una sola prueba de laboratorio. En laboratorio, tomar la mediana de tres ejecuciones en frío y comparar builds A/B lado a lado. Desde octubre de 2026 no se mezcla ningún PR de rendimiento sin prueba A/B.
+  tradeoff:
+    - Entregas más lentas. Cada idea cuesta una medición, y varias se midieron y se descartaron, cada una registrada con sus números para que nadie la repita a ciegas.
+  result:
+    - CrUX aprobó en móvil y en escritorio en octubre de 2026.
+    - En noviembre el LCP móvil volvió a pasar el umbral, cuando los tiempos de ida y vuelta de red en los datos de campo se duplicaron con creces. A 6 de diciembre de 2026 CrUX vuelve a aprobar (LCP móvil 2,3 s, CLS 0), y Lighthouse móvil marca 68 en rendimiento, 100 en accesibilidad, 100 en buenas prácticas y 100 en SEO.
+metrics:
+  caption: Antes y después del trabajo.
+  rows:
+    lcp: LCP móvil p75 (campo)
+    hero: Una imagen de portada
+    cls: CLS por cambio de fuente en el blog

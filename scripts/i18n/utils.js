@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import path from 'path';
 import readline from 'readline';
 
@@ -13,7 +12,30 @@ export const COLORS = {
     cyan: '\x1b[36m',
 };
 
-export const LOCALES_DIR = path.join(process.cwd(), 'public', 'locales');
+export const LOCALES_DIR = path.join(
+    process.cwd(),
+    'apps',
+    'web',
+    'src',
+    'i18n',
+    'locales',
+);
+
+/** CLDR plural categories; an object holding only these is one plural key. */
+const PLURAL_CATEGORIES = new Set([
+    'zero',
+    'one',
+    'two',
+    'few',
+    'many',
+    'other',
+]);
+
+const isPluralLeaf = (value) =>
+    typeof value === 'object' &&
+    value !== null &&
+    'other' in value &&
+    Object.keys(value).every((key) => PLURAL_CATEGORIES.has(key));
 
 export const getLogPrefix = (command) =>
     `${COLORS.bright}${COLORS.blue}[i18n-${command}]${COLORS.reset}`;
@@ -36,7 +58,7 @@ export const createQuestionAsker = () => {
  */
 export const loadSharedConfig = async () => {
     const { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } =
-        await import('../../src/i18n/shared.ts');
+        await import('../../apps/web/src/i18n/shared.ts');
     return { LANGUAGES: SUPPORTED_LANGUAGES, REFERENCE_LANG: DEFAULT_LANGUAGE };
 };
 
@@ -47,6 +69,9 @@ export function getDeepKeys(obj, prefix = '') {
     return Object.keys(obj).reduce((res, el) => {
         if (Array.isArray(obj[el])) {
             return res;
+        } else if (isPluralLeaf(obj[el])) {
+            // Languages need different plural forms, so the key is the leaf.
+            return [...res, prefix + el];
         } else if (typeof obj[el] === 'object' && obj[el] !== null) {
             return [...res, ...getDeepKeys(obj[el], prefix + el + '.')];
         }

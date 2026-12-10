@@ -1,0 +1,51 @@
+{
+    "detail": {
+        "all": "Все кейсы",
+        "next": "Следующий кейс",
+        "title": "{title} · Oel Estrada"
+    },
+    "figure": {
+        "browser": "Мобильный браузер",
+        "caption": "Рис. {number}.1 Путь запроса до исправления, как его описывает кейс.",
+        "desc": "Мобильный браузер запрашивает страницу у edge. Edge никогда не кеширует HTML, поэтому каждый запрос уходит на origin, и время до первого байта доходит до {ttfb}. Затем страница загружает 57 тегов modulepreload и сторонние скрипты, которые блокируют основной поток на {tbt}.",
+        "edge": "Edge",
+        "homePage": "главная страница",
+        "lcp": "LCP {value} (лаб.)",
+        "miss": "промах на каждом запросе",
+        "missNarrow": {
+            "first": "промах на",
+            "second": "каждом запросе"
+        },
+        "notCached": "HTML без кеша",
+        "origin": "Origin",
+        "shipped": "Что отдавала страница",
+        "tbt": "TBT {value}",
+        "thirdParty": "сторонние скрипты в основном потоке",
+        "thirdPartyNarrow": "сторонние скрипты",
+        "title": "Путь запроса до исправления",
+        "ttfb": "TTFB до {value}",
+        "ttfbNarrow": {
+            "first": "TTFB",
+            "second": "до {value}"
+        }
+    },
+    "index": {
+        "heading": "Другие кейсы",
+        "read": "Читать кейс"
+    },
+    "metrics": {
+        "after": "После",
+        "before": "До",
+        "measure": "Показатель"
+    },
+    "status": {
+        "pending": "Цифр пока нет",
+        "qualitative": "Качественный"
+    },
+    "steps": {
+        "decision": "Решение",
+        "problem": "Проблема",
+        "result": "Результат",
+        "tradeoff": "Компромисс"
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "detail": {
+        "all": "All case studies",
+        "next": "Next case study",
+        "title": "{title} · Oel Estrada"
+    },
+    "figure": {
+        "browser": "Mobile browser",
+        "caption": "Fig. {number}.1 Request path before the fix, as the case study describes it.",
+        "desc": "A mobile browser requests the page from the edge. The edge never caches the HTML, so every request goes to the origin and time to first byte reaches {ttfb}. The page then loads 57 modulepreload tags and third-party scripts that block the main thread for {tbt}.",
+        "edge": "Edge",
+        "homePage": "home page",
+        "lcp": "LCP {value} (lab)",
+        "miss": "miss, every request",
+        "missNarrow": {
+            "first": "miss, every",
+            "second": "request"
+        },
+        "notCached": "HTML not cached",
+        "origin": "Origin",
+        "shipped": "What the page shipped",
+        "tbt": "TBT {value}",
+        "thirdParty": "third-party scripts on the main thread",
+        "thirdPartyNarrow": "third-party scripts",
+        "title": "Request path before the fix",
+        "ttfb": "TTFB up to {value}",
+        "ttfbNarrow": {
+            "first": "TTFB up",
+            "second": "to {value}"
+        }
+    },
+    "index": {
+        "heading": "More case studies",
+        "read": "Read the case study"
+    },
+    "metrics": {
+        "after": "After",
+        "before": "Before",
+        "measure": "Measure"
+    },
+    "status": {
+        "pending": "No figure yet",
+        "qualitative": "Qualitative"
+    },
+    "steps": {
+        "decision": "Decision",
+        "problem": "Problem",
+        "result": "Result",
+        "tradeoff": "Trade-off"
+    }
+}

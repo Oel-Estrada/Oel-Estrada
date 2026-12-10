@@ -1,0 +1,15 @@
+title: 'Arquitectura del nuevo producto: una app estática para alumnos y un back office'
+context: Lexawise, 2026. El próximo producto de la empresa, antes del lanzamiento.
+summary: Dos apps Next.js en un monorepo, dos librerías de UI a propósito y cada decisión registrada con su evidencia.
+status: pending
+steps:
+  problem:
+    - 'El nuevo producto de la empresa necesitaba una app para alumnos y un back office de administración. Las dos partían de entradas opuestas: la app de alumnos tenía un diseño en Figma y ningún requisito de tablas; la de administración tenía requisito de tablas y ningún diseño.'
+  decision:
+    - Un monorepo Nx con pnpm y dos apps con Next.js 16, React 19 y Tailwind v4. Exportación estática sin servidor Node. Primitivas de Radix para la app de alumnos, Ant Design para la administración y una sola fuente de design tokens.
+    - Cada decisión vive en un ADR, y cada afirmación de un ADR se clasifica como MEASURED, READ o INFERRED, para que quien lo lea sepa qué se probó y qué se supuso.
+  tradeoff:
+    - La exportación estática renuncia al renderizado en servidor por petición y empuja el trabajo dinámico al cliente y a la API. Dos librerías de UI implican dos convenciones de temas y dos caminos de actualización.
+    - 'Se descartó una sola librería para ambas: suponía o bien sobrescribir un design system para llegar al diseño de Figma, o bien construir a mano las tablas que una librería ya trae. También queda registrado un coste medido: unos 128 KB del CSS de la librería de administración van incrustados en cada página.'
+  result:
+    - Todavía no hay cifra que publicar. El resultado medido llegará con el lanzamiento, por ejemplo Lighthouse y CrUX de la app de alumnos.

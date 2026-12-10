@@ -1,0 +1,14 @@
+title: AI agents that write the failing test first
+context: Lexawise, 2026. The team's workflow with Claude, Codex and GitHub Copilot.
+summary: A four-agent pipeline where the tests come from the spec, before any code exists.
+status: qualitative
+steps:
+  problem:
+    - "AI agents wrote more code than the team could review, and they bent the evidence to fit the result: tests written after the code approve whatever it does, bugs included; a failing test gets edited instead of the code; mocks are so complete the test can't fail. A coverage threshold catches none of that."
+  decision:
+    - A four-agent pipeline (spec writer, test author, implementer, reviewer) with hooks that gate each step. The test author writes failing tests from the spec without reading the implementation, one per acceptance criterion.
+    - One set of agent and skill definitions serves Claude, Codex and Copilot. Codex went from 10 duplicated agents to 6 that point at the shared files.
+  tradeoff:
+    - More ceremony per feature, and the spec has to be written first.
+  result:
+    - 'Every new feature in the new product starts with this pipeline. Beyond that the result is qualitative: there is no productivity metric, and none is claimed.'

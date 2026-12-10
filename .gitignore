@@ -23,4 +23,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.react-router/
+
+# Astro generated types
+.astro/
+
+# Environment (the site reads no secrets; local files stay local)
+.env
+.env.*
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Lab screenshots (regenerated with impeccable shot)
+docs/lab/shots/
+
+# CV print build (pnpm cv)
+.cv-build/

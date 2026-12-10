@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* eslint-disable no-undef */
+
 import { checkMissingKeys } from './check-keys.js';
 import { extractKeys } from './extract-keys.js';
 import { sortLocales } from './sort-keys.js';

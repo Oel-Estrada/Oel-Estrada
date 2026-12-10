@@ -1,0 +1,18 @@
+{
+    "actions": {
+        "home": "Go to the home page",
+        "work": "See the case studies"
+    },
+    "description": "Module not found: {route} was moved or deleted from main.",
+    "meta": {
+        "description": "This address doesn't match any page on the site."
+    },
+    "terminal": {
+        "command": "find-page {route}",
+        "header": "bash — 80x24",
+        "label": "Terminal output",
+        "output": "Error: no route matches {route}",
+        "prompt": "➜ portfolio (main) $"
+    },
+    "title": "Page not found"
+}

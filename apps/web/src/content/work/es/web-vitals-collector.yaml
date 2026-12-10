@@ -1,0 +1,14 @@
+title: 'Mi primera funcionalidad en Spring Boot: un colector de datos de campo para Web Vitals'
+context: Lexawise, 2026. El backend Java de la empresa.
+summary: Un endpoint de monitorización de usuarios reales, hecho de punta a punta con tests, para ver las Web Vitals por plantilla de página.
+status: qualitative
+steps:
+  problem:
+    - Los datos de campo de CrUX cubren todo el sitio, no cada tipo de página, así que no sabíamos qué plantillas arrastraban hacia abajo el p75 de LCP, INP y CLS.
+    - Las mediciones de campo que ya enviábamos a través de la analítica llegaban casi vacías (1 muestra de LCP y 3 de INP en 53 días), porque la configuración de analítica filtraba la mayoría de las sesiones. Necesitábamos datos propios por plantilla para decidir qué optimizar.
+  decision:
+    - 'Un endpoint de monitorización de usuarios reales en el backend Spring Boot de la empresa: una entidad y su migración Flyway, un controlador y un servicio, un interceptor de límite de peticiones, un escritor asíncrono y una tarea programada que borra las filas caducadas.'
+  tradeoff:
+    - Guardar nuestras propias métricas obliga a encargarse de la retención y de la protección contra abusos; de ahí el límite de peticiones y la tarea de limpieza.
+  result:
+    - Una funcionalidad pequeña hecha de punta a punta con tests unitarios y de integración (unas 1570 líneas en tres commits). Pequeña a propósito; es el puente entre mi trabajo de rendimiento y el backend.

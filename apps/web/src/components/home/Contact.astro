@@ -1,0 +1,118 @@
+---
+/*
+ * Contact channels. The form arrives with the contact API (phase 5); until
+ * then there is no form, rather than a form that cannot send.
+ */
+import type { Language } from '@/i18n/shared.ts';
+import { useTranslations } from '@/i18n/t.ts';
+import { CONTACT, LINKS } from '@/lib/site.ts';
+
+interface Props {
+    lang: Language;
+    number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang, 'home');
+const common = useTranslations(lang, 'common');
+
+const channels = [
+    {
+        label: t('contact.channels.email'),
+        value: CONTACT.email,
+        href: LINKS.email,
+    },
+    {
+        label: t('contact.channels.telegram'),
+        value: `@${CONTACT.telegram}`,
+        href: LINKS.telegram,
+    },
+    {
+        label: t('contact.channels.phone'),
+        value: CONTACT.phoneDisplay,
+        href: LINKS.phone,
+    },
+    {
+        label: t('contact.channels.whatsapp'),
+        value: CONTACT.phoneDisplay,
+        href: LINKS.whatsapp,
+    },
+    {
+        label: t('contact.channels.linkedin'),
+        value: `linkedin.com/in/${CONTACT.linkedin}`,
+        href: LINKS.linkedin,
+    },
+    {
+        label: t('contact.channels.github'),
+        value: `github.com/${CONTACT.github}`,
+        href: LINKS.github,
+    },
+];
+---
+
+<section id="contact" class="section" aria-labelledby="contact-h">
+    <div class="row">
+        <div class="sec-no">
+            <b>§{number}</b>
+            <span class="sec-label">{common('nav.contact')}</span>
+        </div>
+        <div>
+            <h2 id="contact-h">{t('contact.heading')}</h2>
+            <p class="lead">{t('contact.lead')}</p>
+            <a class="btn" href={LINKS.email}>
+                {t('contact.action')}
+            </a>
+        </div>
+    </div>
+
+    <dl class="channels">
+        {channels.map((channel) => (
+            <div class="row">
+                <dt>{channel.label}</dt>
+                <dd>
+                    <a href={channel.href}>{channel.value}</a>
+                </dd>
+            </div>
+        ))}
+    </dl>
+</section>
+
+<style>
+    .lead {
+        max-width: 54ch;
+        margin: var(--cell) 0 calc(var(--cell) * 1.5);
+        font-size: var(--text-lead);
+        line-height: 1.55;
+    }
+
+    .channels {
+        margin: calc(var(--cell) * 2) 0 0;
+    }
+
+    .channels > div {
+        padding: 10px 0;
+        border-top: var(--hair) solid var(--ink);
+    }
+
+    .channels > div:last-child {
+        border-bottom: var(--hair) solid var(--ink);
+    }
+
+    dt {
+        padding: 0.25em 28px 0 0;
+        color: var(--ink-soft);
+        font: 400 var(--text-sm) / 1.5 var(--mono);
+    }
+
+    dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 860px) {
+        dt {
+            padding: 0 0 2px;
+        }
+    }
+</style>

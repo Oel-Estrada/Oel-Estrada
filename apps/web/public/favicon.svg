@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <style>
+        .paper { fill: #edf1e8; }
+        .grid { stroke: #c3d3bd; }
+        .ink { stroke: #1d2622; }
+        .pen { stroke: #2236b8; }
+        @media (prefers-color-scheme: dark) {
+            .paper { fill: #151b18; }
+            .grid { stroke: #243029; }
+            .ink { stroke: #e2e9df; }
+            .pen { stroke: #9aabff; }
+        }
+    </style>
+    <rect class="paper" width="32" height="32" />
+    <path class="grid" d="M0 8h32M0 16h32M0 24h32M8 0v32M16 0v32M24 0v32" stroke-width="1" />
+    <path class="pen" d="M6.5 0v32" stroke-width="1.5" />
+    <rect class="ink" x="10.75" y="6.75" width="16.5" height="18.5" fill="none" stroke-width="2.5" />
+</svg>
