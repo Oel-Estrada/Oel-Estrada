@@ -47,11 +47,20 @@ const switchLabel = t('theme.switch');
                 );
             };
 
+            // The page's own attribute is the truth: it is set from storage
+            // before paint, and still works when storage is blocked.
             const current = (): Mode => {
-                const stored = localStorage.getItem('theme');
-                return stored === 'light' || stored === 'dark'
-                    ? stored
-                    : 'auto';
+                const theme = document.documentElement.dataset['theme'];
+                return theme === 'light' || theme === 'dark' ? theme : 'auto';
+            };
+
+            const persist = (mode: Mode) => {
+                try {
+                    if (mode === 'auto') localStorage.removeItem('theme');
+                    else localStorage.setItem('theme', mode);
+                } catch {
+                    // Blocked site data: the choice lasts for this page only.
+                }
             };
 
             render(current());
@@ -61,12 +70,11 @@ const switchLabel = t('theme.switch');
                     ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length] ??
                     'auto';
                 if (next === 'auto') {
-                    localStorage.removeItem('theme');
                     delete document.documentElement.dataset['theme'];
                 } else {
-                    localStorage.setItem('theme', next);
                     document.documentElement.dataset['theme'] = next;
                 }
+                persist(next);
                 render(next);
             });
         }

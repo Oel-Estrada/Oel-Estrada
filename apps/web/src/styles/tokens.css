@@ -26,44 +26,30 @@
     --rule: 1.5px;
     --hair: 1px;
 
-    color-scheme: light;
-    --paper: #edf1e8;
-    --paper-raised: #edf1e8;
-    --grid-minor: #d9e3d4;
-    --grid-major: #c3d3bd;
-    --ink: #1d2622;
-    --ink-soft: #4a5751;
-    --pen: #2236b8;
-    --pen-wash: rgb(34 54 184 / 0.1);
-    --on-ink: #edf1e8;
+    /*
+     * Colour: each token is light-dark(day, night), resolved by the root's
+     * color-scheme. The system preference decides by default; the theme
+     * switch pins one scheme with data-theme. Without JavaScript the page
+     * still follows the system.
+     */
+    color-scheme: light dark;
+    --paper: light-dark(#edf1e8, #151b18);
+    --paper-raised: light-dark(#edf1e8, #19201c);
+    --grid-minor: light-dark(#d9e3d4, #1c2420);
+    --grid-major: light-dark(#c3d3bd, #243029);
+    --ink: light-dark(#1d2622, #e2e9df);
+    --ink-soft: light-dark(#4a5751, #a5b2aa);
+    --pen: light-dark(#2236b8, #9aabff);
+    --pen-wash: light-dark(rgb(34 54 184 / 0.1), rgb(154 171 255 / 0.14));
+    --on-ink: light-dark(#edf1e8, #151b18);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-        color-scheme: dark;
-        --paper: #151b18;
-        --paper-raised: #19201c;
-        --grid-minor: #1c2420;
-        --grid-major: #243029;
-        --ink: #e2e9df;
-        --ink-soft: #a5b2aa;
-        --pen: #9aabff;
-        --pen-wash: rgb(154 171 255 / 0.14);
-        --on-ink: #151b18;
-    }
+:root[data-theme='light'] {
+    color-scheme: light;
 }
 
 :root[data-theme='dark'] {
     color-scheme: dark;
-    --paper: #151b18;
-    --paper-raised: #19201c;
-    --grid-minor: #1c2420;
-    --grid-major: #243029;
-    --ink: #e2e9df;
-    --ink-soft: #a5b2aa;
-    --pen: #9aabff;
-    --pen-wash: rgb(154 171 255 / 0.14);
-    --on-ink: #151b18;
 }
 
 @media (max-width: 860px) {
