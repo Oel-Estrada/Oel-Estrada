@@ -36,21 +36,24 @@ still small, plus this site's API. The copy never claims more than that.
 
 ## 2. Navigation, footer, meta
 
-| Key             | Text                                                |
-| --------------- | --------------------------------------------------- |
-| nav.about       | About                                               |
-| nav.experience  | Experience                                          |
-| nav.work        | Case studies                                        |
-| nav.stack       | Stack                                               |
-| nav.contact     | Contact                                             |
-| nav.language    | Language                                            |
-| nav.skip        | Skip to content                                     |
-| footer.built    | Built with Astro and Spring Boot. Source on GitHub. |
-| footer.location | Kaluga, Russia · Remote, UTC+3                      |
-| footer.linkedin | LinkedIn                                            |
-| footer.github   | GitHub                                              |
-| cv.download     | Download CV (PDF)                                   |
-| cv.fallback     | Available in Spanish only                           |
+| Key             | Text                                |
+| --------------- | ----------------------------------- |
+| nav.about       | About                               |
+| nav.experience  | Experience                          |
+| nav.work        | Case studies                        |
+| nav.stack       | Stack                               |
+| nav.contact     | Contact                             |
+| nav.language    | Language                            |
+| nav.skip        | Skip to content                     |
+| footer.built    | Built with Astro. Source on GitHub. |
+| footer.location | Kaluga, Russia · Remote, UTC+3      |
+| footer.linkedin | LinkedIn                            |
+| footer.github   | GitHub                              |
+| cv.download     | Download CV (PDF)                   |
+| cv.fallback     | Available in Spanish only           |
+
+`footer.built` names Spring Boot only once the contact API is live: "Built
+with Astro and Spring Boot."
 
 The only CV that exists is in Spanish, so for now `/en/` and `/ru/` offer it
 with the "Available in Spanish only" note. When there's an English version,

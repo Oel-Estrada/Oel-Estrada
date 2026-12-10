@@ -5,7 +5,7 @@
         "format": "PDF"
     },
     "footer": {
-        "built": "Built with Astro and Spring Boot.",
+        "built": "Built with Astro.",
         "github": "GitHub",
         "linkedin": "LinkedIn",
         "location": "Kaluga, Russia · Remote, UTC+3",

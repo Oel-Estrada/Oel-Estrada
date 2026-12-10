@@ -5,7 +5,7 @@
         "format": "PDF"
     },
     "footer": {
-        "built": "Сделано на Astro и Spring Boot.",
+        "built": "Сделано на Astro.",
         "github": "GitHub",
         "linkedin": "LinkedIn",
         "location": "Калуга, Россия · Удалённо, UTC+3",
