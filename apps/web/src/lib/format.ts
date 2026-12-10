@@ -3,15 +3,22 @@ import type { Language } from '@/i18n/shared.ts';
 /** A month as `YYYY-MM`. */
 export type Month = `${number}-${number}`;
 
-const toDate = (month: Month): Date => {
+export const toDate = (month: Month): Date => {
     const [year, mon] = month.split('-').map(Number);
     return new Date(Date.UTC(year ?? 1970, (mon ?? 1) - 1, 1));
 };
 
-/** "May 2026", "may 2026", "май 2026". */
-export const formatMonth = (lang: Language, month: Month): string =>
+/**
+ * Short: "May 2026", "may 2026", "май 2026".
+ * Long: "May 2026", "mayo de 2026", "май 2026".
+ */
+export const formatMonth = (
+    lang: Language,
+    month: Month,
+    style: 'short' | 'long' = 'short',
+): string =>
     new Intl.DateTimeFormat(lang, {
-        month: 'short',
+        month: style,
         year: 'numeric',
         timeZone: 'UTC',
     })

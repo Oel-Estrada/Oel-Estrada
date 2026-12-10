@@ -26,6 +26,9 @@ const cases = await getCases(lang);
 const featured = cases.find((item) => item.slug === FEATURED);
 if (!featured) throw new Error(`Featured case ${FEATURED} is missing`);
 const others = cases.filter((item) => item !== featured);
+
+// Case studies take §1–§n; the home sections continue the count after them.
+const next = (offset: number) => cases.length + 1 + offset;
 ---
 
 <Sheet
@@ -41,8 +44,8 @@ const others = cases.filter((item) => item !== featured);
         <CaseIndex lang={lang} items={others} />
     </section>
 
-    <Experience lang={lang} number={6} />
-    <About lang={lang} number={7} />
-    <Stack lang={lang} number={8} />
-    <Contact lang={lang} number={9} />
+    <Experience lang={lang} number={next(0)} />
+    <About lang={lang} number={next(1)} />
+    <Stack lang={lang} number={next(2)} />
+    <Contact lang={lang} number={next(3)} />
 </Sheet>

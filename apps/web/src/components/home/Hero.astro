@@ -3,7 +3,8 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 
 import type { Language } from '@/i18n/shared.ts';
 import { useTranslations } from '@/i18n/t.ts';
-import { CAREER_START, yearsSince } from '@/lib/site.ts';
+import { careerYears, roleStart } from '@/lib/experience.ts';
+import { formatMonth } from '@/lib/format.ts';
 
 interface Props {
     lang: Language;
@@ -12,7 +13,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang, 'home');
 const common = useTranslations(lang, 'common');
-const years = yearsSince(CAREER_START);
+const years = careerYears();
+const leadSince = formatMonth(lang, roleStart('lexa-lead'), 'long');
 const cvNote = lang === 'es' ? common('cv.format') : common('cv.fallback');
 
 const facts = [
@@ -20,7 +22,10 @@ const facts = [
         label: t('facts.years.label', { years, count: years }),
         text: t('facts.years.text'),
     },
-    { label: t('facts.lead.label'), text: t('facts.lead.text') },
+    {
+        label: leadSince.charAt(0).toLocaleUpperCase(lang) + leadSince.slice(1),
+        text: t('facts.lead.text'),
+    },
     { label: t('facts.place.label'), text: t('facts.place.text') },
 ];
 ---

@@ -2,7 +2,7 @@ import { getEntry } from 'astro:content';
 
 import type { Language } from '@/i18n/shared.ts';
 
-import type { Month } from './format.ts';
+import { type Month, toDate } from './format.ts';
 
 interface Role {
     id: string;
@@ -43,6 +43,27 @@ export const EMPLOYERS: readonly Employer[] = [
         roles: [{ id: 'la-casita-verde', start: '2019-09', end: '2020-09' }],
     },
 ];
+
+const ROLES = EMPLOYERS.flatMap((employer) => employer.roles);
+
+export const roleStart = (id: string): Month => {
+    const role = ROLES.find((item) => item.id === id);
+    if (!role) throw new Error(`Role ${id} is not in EMPLOYERS`);
+    return role.start;
+};
+
+/** First job. Years of experience count from it. */
+export const CAREER_START: Month = ROLES.map((role) => role.start).reduce(
+    (first, start) => (start < first ? start : first),
+);
+
+/** Whole years since the first job, at build time. */
+export const careerYears = (now = new Date()): number => {
+    const start = toDate(CAREER_START);
+    let years = now.getUTCFullYear() - start.getUTCFullYear();
+    if (now.getUTCMonth() < start.getUTCMonth()) years -= 1;
+    return years;
+};
 
 /**
  * Pull requests in the Lexa organisation since it moved to GitHub, counted
