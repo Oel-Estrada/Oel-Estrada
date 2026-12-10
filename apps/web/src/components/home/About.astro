@@ -12,7 +12,7 @@ interface Props {
 const { lang, number } = Astro.props;
 const t = useTranslations(lang, 'home');
 const common = useTranslations(lang, 'common');
-const { about, learning } = await getProfile(lang);
+const { about, education, learning } = await getProfile(lang);
 ---
 
 <section id="about" class="section" aria-labelledby="about-h">
@@ -27,6 +27,7 @@ const { about, learning } = await getProfile(lang);
                 {about.map((paragraph) => (
                     <p>{paragraph}</p>
                 ))}
+                <p>{education}</p>
                 <p>
                     {learning.text} (<a href={LINKS.platzi}>{learning.link}</a>
                     ).

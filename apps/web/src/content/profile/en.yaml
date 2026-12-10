@@ -2,7 +2,8 @@ about:
   - I started in Havana in 2019, building web catalogs and small Android apps in C++, then built websites, PHP plugins and tools, and maintained Laravel and CodeIgniter systems for a UK company. Since April 2023 I've worked on Lexawise, an e-learning platform for real-estate exam prep, first as a frontend engineer and, since May 2026, as the tech lead of the frontend team.
   - 'Day to day that means architecture and stack decisions, code review, mentoring, and the unglamorous work that keeps a team fast: CI pipelines that only run when they should, a build tool migration, and AI skills and agents for Claude, Codex and Copilot that support TDD and other engineering practices.'
   - "I'm extending my work toward the backend. I'm studying Java 17 and Spring Boot 3.5 and applying them as I go: I've made my first contributions to Lexa's backend, and this site's contact API is the first public piece."
-  - I trained as a computing technician (Técnico Medio en Informática, IPI Raúl Cepero Bonilla, Havana, 2011–2014), then studied Computer Engineering at CUJAE from 2017. I left in the third year, during the pandemic.
+
+education: I trained as a computing technician (Técnico Medio en Informática, IPI Raúl Cepero Bonilla, Havana, 2011–2014), then studied Computer Engineering at CUJAE from 2017. I left in the third year, during the pandemic.
 
 learning:
   text: "I've been studying on Platzi since 2024: TypeScript, React, Java, PostgreSQL and AI-assisted development"

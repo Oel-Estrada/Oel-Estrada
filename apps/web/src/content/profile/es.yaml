@@ -2,7 +2,8 @@ about:
   - Empecé en La Habana en 2019, creando catálogos web y pequeñas apps Android en C++; después hice sitios web, plugins y herramientas en PHP, y mantuve sistemas en Laravel y CodeIgniter para una empresa del Reino Unido. Desde abril de 2023 trabajo en Lexawise, una plataforma de e-learning para preparar exámenes inmobiliarios, primero como ingeniero frontend y, desde mayo de 2026, como tech lead del equipo de frontend.
   - 'En el día a día eso significa decisiones de arquitectura y de stack, code review, mentoría y el trabajo poco vistoso que mantiene rápido a un equipo: pipelines de CI que solo se ejecutan cuando deben, una migración de herramienta de build, y skills y agentes de IA para Claude, Codex y Copilot que apoyan el TDD y otras prácticas de ingeniería.'
   - 'Estoy ampliando mi trabajo hacia el backend. Estudio Java 17 y Spring Boot 3.5 y los aplico sobre la marcha: he hecho mis primeras contribuciones al backend de Lexa, y la API de contacto de este sitio es la primera pieza pública.'
-  - Me formé como Técnico Medio en Informática (IPI Raúl Cepero Bonilla, La Habana, 2011–2014) y después estudié Ingeniería Informática en la CUJAE desde 2017. Lo dejé en tercer año, durante la pandemia.
+
+education: Me formé como Técnico Medio en Informática (IPI Raúl Cepero Bonilla, La Habana, 2011–2014) y después estudié Ingeniería Informática en la CUJAE desde 2017. Lo dejé en tercer año, durante la pandemia.
 
 learning:
   text: 'Sigo formándome en Platzi desde 2024: TypeScript, React, Java, PostgreSQL y desarrollo con IA'

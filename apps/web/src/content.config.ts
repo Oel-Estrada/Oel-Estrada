@@ -41,6 +41,8 @@ const profile = defineCollection({
     loader: glob({ pattern: '*.yaml', base: './src/content/profile' }),
     schema: z.object({
         about: paragraphs,
+        /** Formal education; closes About and opens the CV's education. */
+        education: z.string(),
         /** Continuing education, shown after the education paragraph. */
         learning: z.object({ text: z.string(), link: z.string() }),
         employers: z.record(
