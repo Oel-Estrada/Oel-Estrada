@@ -38,7 +38,7 @@ A frontend tech lead who owns the full path: architecture and stack decisions, p
 
 - (Inferred, to confirm) Visitors arrive from LinkedIn, a job application or a direct link, on phone and on desktop.
 - Content is read in English by default; Spanish and Russian are full translations, not summaries.
-- A CV PDF is downloadable per language. Only a Spanish CV exists today (`public/cv.pdf`), so every language offers it, labelled as Spanish, until an English one exists and becomes the fallback.
+- A CV PDF is downloadable per language. Only a Spanish CV exists today (`apps/web/public/cv/oel-estrada-cv-es.pdf`, also served at the old `/cv.pdf`), so every language offers it, labelled as Spanish, until an English one exists and becomes the fallback.
 
 ## Capabilities and Constraints
 
@@ -69,7 +69,7 @@ Confirmed achievements at Lexa Education Group (Lexawise), April 2023 – presen
 
 Earlier: freelance (Nov 2022 – Mar 2023), Social Media Latino (PHP / Laravel / CodeIgniter, Sep 2020 – Nov 2022), La Casita Verde (Havana, Sep 2019 – Sep 2020).
 
-Assets: `public/cv.pdf` (Spanish CV; not text-extractable; the owner does not remember whether it contains the discarded figures, so check it by eye before linking it).
+Assets: the Spanish CV is printed from the site's own content with `pnpm cv` (`apps/web/public/cv/oel-estrada-cv-es.pdf`, copied to `apps/web/public/cv.pdf` so links to the previous site keep working). The previous hand-made PDF and its discarded figures are gone.
 
 **Do not fabricate.** The old README's percentages (−50 % load time, +40 % traffic, +30 % engagement), "15+ web applications" and "6+ years" are discarded by the owner. Years of experience are shown only as computed from the first job (September 2019) at build time. No testimonials, client logos or traffic numbers exist.
 

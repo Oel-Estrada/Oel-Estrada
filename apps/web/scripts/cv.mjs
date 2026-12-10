@@ -1,5 +1,7 @@
 /**
- * Prints the Spanish CV to public/cv/oel-estrada-cv-es.pdf.
+ * Prints the Spanish CV to public/cv/oel-estrada-cv-es.pdf, and copies it
+ * to public/cv.pdf: the address the previous site linked, which may still
+ * be in applications and profiles.
  *
  *   pnpm cv
  *
@@ -8,7 +10,13 @@
  * Chrome. Set CHROME_PATH if Chrome is not in a standard place.
  */
 import { execFile, execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import {
+    copyFileSync,
+    existsSync,
+    mkdirSync,
+    readFileSync,
+    statSync,
+} from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
@@ -17,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(fileURLToPath(import.meta.url), '../..');
 const outDir = join(root, '.cv-build');
 const target = join(root, 'public/cv/oel-estrada-cv-es.pdf');
+const legacy = join(root, 'public/cv.pdf');
 
 const CANDIDATES = [
     process.env.CHROME_PATH,
@@ -95,7 +104,8 @@ server.listen(0, '127.0.0.1', () => {
                 console.error(error.message);
                 process.exit(1);
             }
-            console.log(`CV written to ${target}`);
+            copyFileSync(target, legacy);
+            console.log(`CV written to ${target} and ${legacy}`);
         },
     );
 });
