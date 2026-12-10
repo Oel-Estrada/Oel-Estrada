@@ -10,6 +10,7 @@ export default tseslint.config(
         ignores: [
             '**/dist/**',
             '**/.astro/**',
+            '**/.cv-build/**',
             '**/node_modules/**',
             'docs/lab/**',
             '.claude/**',

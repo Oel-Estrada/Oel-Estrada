@@ -27,10 +27,9 @@ dist-ssr
 # Astro generated types
 .astro/
 
-# Environment (copy .env.example to .env)
+# Environment (the site reads no secrets; local files stay local)
 .env
 .env.*
-!.env.example
 
 # TypeScript incremental build cache
 *.tsbuildinfo
