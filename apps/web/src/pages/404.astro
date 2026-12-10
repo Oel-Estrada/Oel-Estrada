@@ -70,7 +70,12 @@ const homes = Object.fromEntries(
         const segment = location.pathname.split('/')[1] ?? '';
         const lang = segment in dictionaries ? segment : 'en';
         const dict = dictionaries[lang];
-        const route = decodeURI(location.pathname);
+        let route = location.pathname;
+        try {
+            route = decodeURI(route);
+        } catch {
+            // A malformed escape (/%E0) throws: show the address as typed.
+        }
         const get = (key) =>
             key.split('.').reduce((node, part) => node?.[part], dict);
 
