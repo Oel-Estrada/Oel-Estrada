@@ -1,0 +1,34 @@
+# Runs the same checks as a local commit, so a broken build is caught on
+# the pull request, before it can reach the branch the hosting deploys.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, release/deploy]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, format, i18n and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # Reads the pnpm version from package.json (packageManager).
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # the version the hosting builds with
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm i18n:check
+      - run: pnpm build
