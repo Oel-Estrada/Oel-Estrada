@@ -175,9 +175,9 @@ nothing glows.
 ## Colors
 
 A near-monochrome pad: two greens of paper and grid, two inks, and a single
-blue pen. Each token has a night value; the night set applies under
-`prefers-color-scheme: dark` unless `data-theme="light"` is set, and always
-under `data-theme="dark"`.
+blue pen. Each token is written once as `light-dark(day, night)` and follows
+the root's `color-scheme`: the system preference by default, pinned to one
+scheme by `data-theme="light"` or `data-theme="dark"` from the theme switch.
 
 ### Primary
 
@@ -353,8 +353,9 @@ by dashed step rules, each with its margin note and prose body.
 A 1.5px ink frame on raised sheet, padding 16px 18px 12px. Drawings are
 inline SVG in tokens: ink strokes at 1.5, pen annotation strokes at 1.2,
 serif labels at 15px, mono detail at 12px (11px on narrow). Wide and narrow
-drawings are separate, switching at 860px so text never shrinks below legible
-size. The caption is a soft-ink mono line numbered `Fig. n.1`.
+drawings are separate, switching at 860px. The narrow drawing is 340 units
+wide and set at most 360px, so on the narrowest phones (320px) its text
+scales down a little (about 15%) rather than reflowing. The caption is a soft-ink mono line numbered `Fig. n.1`.
 
 ### Metrics Table
 

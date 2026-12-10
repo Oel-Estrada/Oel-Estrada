@@ -42,6 +42,11 @@ PostgreSQL later is a new implementation, not a redesign.
 Mail goes through Spring's `JavaMailSender`, so choosing the SMTP provider
 is configuration, decided with the deployment (phase 6).
 
+Visitor input never reaches a mail header it could abuse. `From` is always
+my own sending address and the visitor goes in `Reply-To`, and line
+breaks are stripped from the name before it is used in the subject, so a
+crafted name cannot inject headers.
+
 ## Rate limiting
 
 A `RateLimiter` interface returns a `RateLimitDecision` record (allowed,
@@ -60,6 +65,22 @@ The hand-written version has to:
 Behind a proxy, the client IP comes from `X-Forwarded-For` only when the
 proxy is trusted (`server.forward-headers-strategy`); otherwise the header
 is spoofable. Settled with the deployment.
+
+## Open questions
+
+To decide when phase 5 starts:
+
+- **Same site or separate address.** The form can post to the same origin
+  through the hosting (no CORS), or to a separate API address that must
+  allow the site's origin.
+- **No JavaScript.** Either the form posts as a plain HTML form and the API
+  answers with a page, or without JavaScript only the email and Telegram
+  links are shown.
+- **Limits beyond one client.** A daily cap on mail sent overall, a request
+  body size limit, and SMTP connect and read timeouts, so a slow provider
+  turns into a quick 503 instead of a hanging request.
+- **Privacy line.** A sentence under the form saying what is kept (nothing
+  in the first version) and where the message goes.
 
 ## Tests
 

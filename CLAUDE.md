@@ -14,9 +14,11 @@ messages, docs and code are part of the portfolio.
 - `docs/projects-backlog.md`: planned personal projects.
 - `docs/lab/a.html`: the approved visual direction (engineering notebook).
 
-**Never merge `v3-rebuild` into `main` or `release/deploy`.** One of them
-auto-deploys the old React site to Timeweb; the hosting has to be
-reconfigured for Astro first (phase 6).
+Branches: `main` is the development branch; `release/deploy` is what
+Timeweb builds for production (still set up for the old React app).
+`v3-rebuild` reaches `main` only through its reviewed pull request, merged
+by the owner. **Nothing reaches `release/deploy` until Timeweb is
+reconfigured for Astro (phase 6).**
 
 ## Layout
 
@@ -71,10 +73,21 @@ pnpm i18n:sync      # interactive sync from the reference language
   `OG_TEMPLATES=1 pnpm dev`, capture `/og/{lang}/` at 1200×630 for each
   language, copy the captures over the PNGs and keep their embedded origin
   note.
-- The CV (`apps/web/public/cv/oel-estrada-cv-es.pdf`, Spanish only) is
-  printed from `src/pages/cv/[lang].astro` with `pnpm cv` (needs Chrome).
-  It reads the same Spanish content as the site; reprint it after changing
-  experience, stack or contact data. It never states a count of years.
+- The CV (`apps/web/public/cv/oel-estrada-cv-es.pdf`, Spanish only, copied
+  to `public/cv.pdf` for links to the previous site) is printed from
+  `src/pages/cv/[lang].astro` with `pnpm cv` (needs Chrome). It reads the
+  same Spanish content as the site, and nothing checks that the committed
+  PDF is current: reprint it after changing any of
+    - name, role or contact data (`common.json`, `src/lib/site.ts`);
+    - the home lead or the "since" line (`home.json`: `lead`,
+      `facts.years.text`);
+    - roles, dates or PR counts (`src/lib/experience.ts`, the profile's
+      `employers` and `roles`);
+    - case study titles or summaries (`src/content/work/es/`);
+    - stack, education or learning (the profile's `stack`, `education`,
+      `learning`).
+
+    It never states a count of years.
 
 ## Conventions
 
